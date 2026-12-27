@@ -1,0 +1,1687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>GetPaidFast — Free Invoice Generator, Late-Fee Calculator &amp; Payment Reminders for Freelancers</title>
+<meta name="description" content="GetPaidFast free sample: create a professional invoice, download it as PDF, calculate late fees, hourly rates and tax set-aside, track up to 5 invoices, and copy polite-to-firm payment reminders for email and WhatsApp. Start free with your email — no password, no card.">
+<meta name="keywords" content="invoice generator, freelancer invoice, hotel partner ledger, partner hotel settlement, late fee calculator, payment reminder, hourly rate calculator, tax set aside calculator, invoice tracker">
+<meta property="og:title" content="GetPaidFast — Invoice, calculators &amp; payment reminders">
+<meta property="og:description" content="Create an invoice, calculate late fees and rates, track payments, and copy ready reminders. Free sample — start with your email.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GetPaidFast — Invoice, calculators &amp; payment reminders">
+<meta name="twitter:description" content="Create an invoice, calculate late fees and rates, track payments, and copy ready reminders. Free sample — start with your email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GetPaidFast","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","description":"Free invoice generator with PDF download, late-fee, rate and tax set-aside calculators, invoice tracker and payment reminder templates for freelancers.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"USD","availability":"https://schema.org/PreOrder"},{"@type":"Offer","name":"Agency","price":"19","priceCurrency":"USD","availability":"https://schema.org/PreOrder"},{"@type":"Offer","name":"Lifetime","price":"49","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is GetPaidFast free to use?","acceptedAnswer":{"@type":"Answer","text":"The free sample includes the invoice generator with PDF download, all three calculators, tracking for up to 5 invoices in your browser, and the full Day 3, 7, 14 and 30 reminder sequence."}},
+{"@type":"Question","name":"Do I need an account or a server?","acceptedAnswer":{"@type":"Answer","text":"No password and no card. Enter your email once to start free; this browser remembers you, so you are not asked again. Tracked invoices are saved in this browser on this device only."}},
+{"@type":"Question","name":"How do I send a payment reminder?","acceptedAnswer":{"@type":"Answer","text":"Pick a tracked invoice, choose Day 3, 7, 14 or 30, choose Email or WhatsApp, then tap Copy and paste it into your email or chat."}},
+{"@type":"Question","name":"What is the Hotel Partner Ledger?","acceptedAnswer":{"@type":"Answer","text":"When your hotel has no room and you place a guest with a partner hotel, record the partner rate, nights, extras, advance paid and balance payable. Your selling rate and profit stay internal and are not shown on the partner PDF or WhatsApp hisab."}},
+{"@type":"Question","name":"Which currencies are supported?","acceptedAnswer":{"@type":"Answer","text":"USD, GBP, AUD, INR and SAR in the free sample."}},
+{"@type":"Question","name":"Is the tax calculator tax advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a simple set-aside estimate to help you reserve money. Confirm your actual tax rate with a qualified professional."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to invoice and chase payment with GetPaidFast","step":[
+{"@type":"HowToStep","name":"Create the invoice","text":"Pick Freelancer or Hotel mode, add the work or the stay, set the due date, and download the PDF."},
+{"@type":"HowToStep","name":"Save it to the tracker","text":"Save the invoice to the tracker to see what is unpaid, overdue, or paid."},
+{"@type":"HowToStep","name":"Send the reminder","text":"Copy the Day 3, 7, 14 or 30 message for email or WhatsApp."},
+{"@type":"HowToStep","name":"Mark it paid","text":"When payment arrives, mark it paid and set aside tax with the calculator."}]}
+</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07182e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GetPaidFast">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f4; --ink:#10222f; --muted:#5b6b76;
+  --line:#dce4e8; --accent:#087a5b; --accent-ink:#ffffff; --accent-soft:#e2f2ec;
+  --navy:#0d2233; --amber:#e9a13b; --amber-soft:#fdf0da; --red:#c0392b; --red-soft:#fbe9e7;
+  --shadow:0 10px 30px rgba(13,34,51,.08); --radius:18px;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Sora",var(--font); --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b151c;--surface:#12222e;--surface2:#182c3a;--ink:#eaf2f5;--muted:#a7bcc6;--line:#24404f;
+  --accent:#2bbd8f;--accent-ink:#06231a;--accent-soft:#12352c;--navy:#08141d;--amber:#f0b45a;--amber-soft:#3a2c14;
+  --red:#ff8a7a;--red-soft:#3d1f1a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+.sec-head{max-width:680px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.55rem,4.5vw,2.2rem);letter-spacing:-.02em}
+.sec-head p{color:var(--muted);margin-top:8px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+/* Hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#123a4d 70%,#0d4a3a 130%);color:#eef6f8;padding:52px 0 46px}
+.hero .eyebrow{color:#7fe0c0}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);letter-spacing:-.03em;max-width:14ch}
+.hero h1 .hl{color:#ffc46b}
+.hero .sub{margin-top:16px;font-size:1.08rem;color:#c9dde6;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;
+  border:1px solid transparent;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.hero .btn-primary{background:#12a37a;color:#fff}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn-soft{background:var(--accent-soft);color:var(--accent)}
+.btn-outline{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-sm{min-height:40px;padding:8px 16px;font-size:.92rem;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:#c9dde6;font-size:.94rem}
+.hero-points span{display:inline-flex;align-items:center;gap:7px}
+.hero-points svg{flex:none}
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.grid2{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid2{grid-template-columns:1fr 1fr}.grid-invoice{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.86rem;font-weight:600;margin-bottom:6px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field-row>*,.item-row>*,.grid2>*{min-width:0}
+@media(max-width:520px){.field-row{grid-template-columns:1fr 1fr}}
+input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{
+  width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+/* Items */
+.item-row{display:grid;grid-template-columns:minmax(0,1fr) 76px 104px 40px;gap:8px;align-items:end;margin-bottom:10px}
+.item-row .amt{font-family:var(--mono);font-size:.92rem;padding-bottom:12px;text-align:right}
+.icon-btn{width:40px;height:46px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;font-size:1.05rem;line-height:1}
+@media(max-width:560px){
+  .item-row{grid-template-columns:minmax(0,1fr) 58px 84px 38px;gap:6px}
+  .card{padding:18px}
+}
+.totals{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;display:grid;gap:6px}
+.totals .row{display:flex;justify-content:space-between;font-size:.96rem}
+.totals .row span:last-child{font-family:var(--mono)}
+.totals .grand{font-size:1.18rem;font-weight:700;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.totals .grand span:last-child{color:var(--accent)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* Preview sheet */
+.sheet{background:#fff;color:#14242f;border-radius:14px;padding:26px;border:1px solid #e3e9ec;box-shadow:0 16px 40px rgba(13,34,51,.14);position:sticky;top:16px}
+.sheet .s-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:3px solid #0d2233;padding-bottom:14px}
+.sheet .s-biz{font-family:var(--display);font-weight:800;font-size:1.25rem}
+.sheet .s-meta{text-align:right;font-size:.88rem;color:#54656f}
+.sheet .s-meta b{color:#14242f;font-family:var(--mono)}
+.sheet .s-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;font-size:.92rem}
+.sheet .s-parties h4{margin:0 0 4px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#7b8b94}
+.sheet table{width:100%;border-collapse:collapse;font-size:.92rem}
+.sheet th{text-align:left;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#7b8b94;border-bottom:1px solid #e3e9ec;padding:8px 4px}
+.sheet td{padding:9px 4px;border-bottom:1px solid #eef2f4;vertical-align:top}
+.sheet th.r,.sheet td.r{text-align:right;font-family:var(--mono)}
+.sheet .s-totals{margin-left:auto;width:min(260px,100%);margin-top:14px;display:grid;gap:5px;font-size:.94rem}
+.sheet .s-totals .row{display:flex;justify-content:space-between}
+.sheet .s-totals .row span:last-child{font-family:var(--mono)}
+.sheet .s-grand{font-weight:800;font-size:1.12rem;border-top:2px solid #0d2233;padding-top:8px}
+.sheet .s-grand span:last-child{color:#087a5b}
+.sheet .s-notes{margin-top:16px;font-size:.88rem;color:#54656f;white-space:pre-wrap}
+.sheet{--brand:#087a5b}
+.sheet .s-logo{max-width:150px;max-height:64px;object-fit:contain;display:block;margin-bottom:8px}
+.sheet .s-contact{color:#54656f;font-size:.9rem;white-space:pre-wrap}
+.sheet{border-top:8px solid var(--brand)}
+.sheet .s-biz{color:var(--brand)}
+.sheet .s-grand{border-top:2px solid var(--brand)}
+.sheet .s-grand span:last-child,.sheet #pAmountDue{color:var(--brand)}
+#pAmountDue{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.sheet[data-template="premium"]{border-top-width:14px}
+.sheet[data-template="premium"] .s-top{border-bottom-color:var(--brand)}
+.sheet[data-template="premium"] .s-biz{color:var(--brand);font-size:1.45rem}
+.sheet[data-template="premium"] .s-grand{border-top-color:var(--brand)}
+.sheet[data-template="premium"] .s-grand span:last-child,.sheet[data-template="premium"] #pAmountDue{color:var(--brand)}
+.brand-box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--surface2)}
+.brand-box h3{font-size:1rem;margin-bottom:6px}
+.brand-box>p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.logo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.logo-row img{max-width:130px;max-height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+input[type=color]{width:52px;height:44px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+input[type=file]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.due-pill{display:inline-block;background:#fdf0da;color:#8a5a10;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-top:6px}
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}
+.result{background:var(--accent-soft);border-radius:14px;padding:18px;margin-top:16px}
+.result .big{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent)}
+.result .lines{display:grid;gap:4px;margin-top:8px;font-size:.95rem}
+.result .lines div{display:flex;justify-content:space-between;gap:12px}
+.result .lines b{font-family:var(--mono);font-weight:600}
+/* Tracker */
+.tracker-list{display:grid;gap:12px}
+.inv-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);display:grid;gap:10px}
+.inv-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.inv-client{font-weight:700;font-size:1.02rem}
+.inv-meta{color:var(--muted);font-size:.88rem}
+.inv-amt{font-family:var(--mono);font-weight:700;font-size:1.08rem}
+.badge{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.02em}
+.badge-paid{background:var(--accent-soft);color:var(--accent)}
+.badge-unpaid{background:var(--amber-soft);color:#8a5a10}
+.badge-overdue{background:var(--red-soft);color:var(--red)}
+@media(prefers-color-scheme:dark){.badge-unpaid{color:var(--amber)}}
+.inv-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.inv-actions select{width:auto;min-height:40px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.progress{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+/* Reminder */
+.day-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.day-tab{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;text-align:left}
+.day-tab small{display:block;font-weight:500;color:var(--muted);font-size:.76rem}
+.day-tab[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.day-tab[aria-selected=true] small{color:var(--accent)}
+#reminderText{min-height:190px;font-size:.95rem;line-height:1.6}
+/* Steps */
+.steps{display:grid;gap:16px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .num{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#ffc46b;font-family:var(--display);font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:1.02rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+/* Pricing */
+.pricing{display:grid;gap:16px}
+@media(min-width:900px){.pricing{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:560px) and (max-width:899px){.pricing{grid-template-columns:1fr 1fr}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--accent);position:relative}
+.plan .pop-tag{position:absolute;top:-13px;left:20px;background:var(--accent);color:var(--accent-ink);font-size:.76rem;font-weight:800;border-radius:999px;padding:4px 12px}
+.plan h3{font-size:1.05rem}
+.plan .price{font-family:var(--display);font-size:2rem;font-weight:800;margin:10px 0 2px}
+.plan .price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.plan ul{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:9px;font-size:.93rem;color:var(--muted)}
+.plan ul li{padding-left:24px;position:relative}
+.plan ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.plan .btn{margin-top:auto;width:100%}
+/* Lead */
+.lead{background:linear-gradient(150deg,var(--navy),#0d4a3a 140%);color:#eef6f8;border-radius:22px;padding:30px 24px}
+.lead h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+.lead p{color:#c9dde6;margin-top:8px;max-width:56ch}
+.lead-form{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.lead-form{grid-template-columns:1fr 1.2fr auto}}
+.lead input,.lead select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
+.lead input::placeholder{color:#9db8c4}
+.lead select option{color:#14242f}
+.lead .btn-primary{background:#ffc46b;color:#3a2703}
+.form-msg{margin-top:12px;font-weight:600;min-height:1.4em}
+.form-msg.ok{color:#7fe0c0}.form-msg.err{color:#ffb3a3}
+/* FAQ */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);padding:0 0 16px;font-size:.96rem}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--navy);color:#fff;font-weight:600;padding:13px 20px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);
+  opacity:0;transition:all .25s ease;z-index:50;max-width:min(92vw,440px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+.mode-toggle{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:20px}
+.mode-toggle button{min-height:44px;padding:10px 24px;border-radius:999px;border:none;background:transparent;font-weight:700;color:var(--muted)}
+.mode-toggle button[aria-selected=true]{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.mode-toggle button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}}
+.nights-box{background:var(--amber-soft);border-radius:12px;padding:14px 16px;font-weight:600;margin-bottom:14px}
+.nights-box b{font-family:var(--display);font-size:1.15rem}
+.hotel-kind{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.hotel-kind button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;color:var(--muted)}
+.hotel-kind button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.partner-box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--surface2)}
+.partner-box h3{font-size:1rem;margin-bottom:6px}
+.partner-box p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.profit-box{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.profit-box b{font-family:var(--display);font-size:1.12rem;color:var(--accent)}
+.tracker-group{font-family:var(--display);font-size:.92rem;letter-spacing:.02em;margin:8px 0 2px}
+.badge-pending{background:var(--amber-soft);color:#8a5a10}
+@media(prefers-color-scheme:dark){.badge-pending{color:var(--amber)}}
+@media print{
+  body{background:#fff}
+  .hero,section:not(#invoice),footer,.toast,.gate,#invoice .sec-head,#invoiceFormCard{display:none!important}
+  #invoice{padding:0}
+  .sheet{box-shadow:none;border:none;position:static}
+}
+
+/* Email gate */
+.gate{position:fixed;inset:0;z-index:100;background:linear-gradient(150deg,var(--navy),#0d4a3a 140%);color:#eef6f8;display:flex;align-items:center;justify-content:center;padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-y:auto}
+.gate-card{width:min(460px,100%);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:30px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gate-card h2{font-size:clamp(1.5rem,5vw,2rem);margin:8px 0}
+.gate-card p{color:#c9dde6}
+.gate-form{display:grid;gap:12px;margin-top:20px}
+.gate-form input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff;min-height:52px}
+.gate-form input::placeholder{color:#9db8c4}
+.gate-form .btn-primary{background:#ffc46b;color:#3a2703;min-height:52px}
+.gate .privacy{font-size:.88rem;margin-top:14px}
+body.gated{overflow:hidden}
+
+/* ===== Premium AI10X design polish (2026-12-27) ===== */
+:root{
+  --bg:#eef3f8; --surface:#ffffff; --surface2:#edf3f9; --ink:#0a1d33; --muted:#5d6f82;
+  --line:#d8e3ee; --accent:#0077b6; --accent-ink:#ffffff; --accent-soft:#e0f2fb;
+  --navy:#07182e; --cyan:#00b4d8; --magenta:#c026d3;
+  --shadow:0 14px 38px rgba(7,24,46,.10); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#050f1d;--surface:#0b1e33;--surface2:#10283f;--ink:#eef6ff;--muted:#a9bfd2;--line:#1e3a55;
+  --accent:#38bdf8;--accent-ink:#041827;--accent-soft:#0c2f47;--navy:#030b16;
+  --shadow:0 16px 40px rgba(0,0,0,.42)}
+}
+body{background:
+  radial-gradient(720px 360px at 110% -80px,rgba(192,38,211,.10),transparent 62%),
+  radial-gradient(760px 420px at -10% 240px,rgba(0,180,216,.12),transparent 62%),
+  var(--bg)}
+section{padding:52px 0}
+.sec-head h2{font-size:clamp(1.7rem,4.6vw,2.35rem)}
+.eyebrow{color:#0077b6;letter-spacing:.11em}
+@media (prefers-color-scheme:dark){.eyebrow{color:#38bdf8}}
+/* Hero + gate: deep navy, cyan light, magenta touch */
+.hero{position:relative;overflow:hidden;padding:64px 0 56px;color:#f2f8ff;
+  background:
+   radial-gradient(620px 340px at 88% -60px,rgba(192,38,211,.42),transparent 64%),
+   radial-gradient(760px 440px at 8% -120px,rgba(0,180,216,.46),transparent 64%),
+   linear-gradient(145deg,#04101f 0%,#07182e 52%,#0a2a4a 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,var(--cyan),#2563eb 52%,var(--magenta))}
+.hero .eyebrow{color:#67e8f9}
+.hero h1{font-size:clamp(2.25rem,7.4vw,3.75rem);max-width:15ch}
+.hero h1 .hl{background:linear-gradient(92deg,#67e8f9,#38bdf8 45%,#e879f9);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#c7d9ea;font-size:1.1rem}
+.hero-points{color:#d7e7f3}
+.hero-points svg{stroke:#67e8f9}
+.gate{background:
+  radial-gradient(560px 320px at 90% -40px,rgba(192,38,211,.42),transparent 64%),
+  radial-gradient(680px 400px at 0% -80px,rgba(0,180,216,.44),transparent 64%),
+  linear-gradient(150deg,#04101f,#07182e 58%,#0a2a4a)}
+.gate-card{background:rgba(255,255,255,.08);border-color:rgba(103,232,249,.34);
+  backdrop-filter:blur(14px);border-radius:26px;padding:34px 26px}
+.gate-card p{color:#c7d9ea}
+.gate-form .btn-primary{min-height:54px}
+/* Buttons: clear, premium, big touch target */
+.btn{min-height:52px;padding:13px 24px;border-radius:14px;letter-spacing:.01em;
+  box-shadow:0 8px 20px rgba(7,24,46,.10)}
+.btn-primary,.hero .btn-primary,.lead .btn-primary,.gate-form .btn-primary{
+  background:linear-gradient(135deg,#00b4d8 0%,#0077b6 52%,#2563eb 100%);color:#fff;border:none;
+  box-shadow:0 12px 26px rgba(0,119,182,.32)}
+.btn-primary:hover,.hero .btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.btn-soft{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.btn-outline{box-shadow:none}
+.btn-sm{min-height:44px;border-radius:12px}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(0,180,216,.55);outline-offset:2px}
+/* Cards, forms, tabs */
+.card{border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+label{font-size:.88rem;letter-spacing:.01em}
+input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{
+  min-height:50px;padding:12px 14px;border-radius:13px;border-color:var(--line);
+  background:var(--surface);transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);
+  box-shadow:0 0 0 4px rgba(0,180,216,.18)}
+.brand-box,.partner-box{border-radius:18px;padding:20px;background:linear-gradient(180deg,var(--surface2),var(--surface))}
+.swatch{width:42px;height:42px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 12px rgba(7,24,46,.16)}
+.mode-toggle{padding:6px;box-shadow:0 8px 22px rgba(7,24,46,.08)}
+.mode-toggle button{min-height:48px;padding:11px 28px}
+.mode-toggle button[aria-selected=true],.tab[aria-selected=true]{
+  background:linear-gradient(135deg,#07182e,#0a2a4a 58%,#123f6e);color:#fff;border-color:transparent;
+  box-shadow:0 10px 24px rgba(7,24,46,.28)}
+.hotel-kind button[aria-selected=true],.day-tab[aria-selected=true]{
+  background:linear-gradient(135deg,#00b4d8,#0077b6);border-color:transparent;color:#fff}
+.day-tab[aria-selected=true] small{color:#dff6ff}
+.tab{min-height:48px;padding:11px 20px}
+.result{border:1px solid rgba(0,180,216,.24);border-radius:18px;padding:20px;
+  background:linear-gradient(150deg,var(--accent-soft),var(--surface))}
+.result .big{color:var(--accent)}
+.profit-box{border:1px solid rgba(0,180,216,.22)}
+.nights-box{border:1px solid rgba(233,161,59,.35)}
+/* Invoice preview: clean paper, brand colour stays user-chosen */
+.sheet{border-radius:18px;padding:30px;border-left-color:#dbe6f0;border-right-color:#dbe6f0;border-bottom-color:#dbe6f0;border-top-color:var(--brand);
+  box-shadow:0 24px 55px rgba(7,24,46,.18)}
+.sheet .s-biz{letter-spacing:-.02em}
+.sheet table{font-size:.94rem}
+.sheet th{color:#6b7f92}
+.sheet td{padding:10px 4px}
+#pAmountDue{font-size:1.42rem;letter-spacing:-.02em}
+.due-pill{background:#fdf0da}
+/* Steps, pricing, lead, tracker */
+.step,.plan,details,.inv-card{border-radius:20px;box-shadow:0 10px 28px rgba(7,24,46,.07)}
+.step .num{background:linear-gradient(135deg,#00b4d8,#2563eb 62%,#c026d3);color:#fff;border-radius:13px}
+.plan.pop{border:2px solid #00b4d8;box-shadow:0 20px 44px rgba(0,119,182,.18)}
+.plan .pop-tag{background:linear-gradient(90deg,#0077b6,#c026d3);color:#fff}
+.plan ul li::before{color:#0096c7}
+.lead{border-radius:26px;padding:36px 28px;
+  background:radial-gradient(520px 300px at 92% -40px,rgba(192,38,211,.42),transparent 64%),
+  radial-gradient(620px 360px at 0% -80px,rgba(0,180,216,.42),transparent 64%),
+  linear-gradient(150deg,#04101f,#07182e 58%,#0a2a4a)}
+.lead p{color:#c7d9ea}
+.progress i{background:linear-gradient(90deg,#00b4d8,#2563eb,#c026d3)}
+.toast{background:#07182e;border:1px solid rgba(103,232,249,.35);border-radius:14px}
+@media(max-width:560px){
+  section{padding:40px 0}
+  .hero{padding:48px 0 44px}
+  .card{padding:20px;border-radius:20px}
+  .sheet{padding:22px 18px;position:static}
+  .hero-cta .btn{flex:1 1 100%}
+  .mode-toggle{display:flex;width:100%}
+  .mode-toggle button{flex:1;padding:11px 12px}
+  .btn-row .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="emailGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <span class="eyebrow">GetPaidFast · Free</span>
+    <h2 id="gateTitle">Start free — send the invoice, chase less.</h2>
+    <p>Enter your email to open the free invoice, calculator and payment-reminder tool.</p>
+    <form class="gate-form" id="gateForm" novalidate>
+      <input type="text" id="gateName" placeholder="Your name (optional)" autocomplete="name" aria-label="Your name (optional)">
+      <input type="email" id="gateEmail" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">
+      <button type="submit" class="btn btn-primary" id="gateBtn">Start free</button>
+      <button type="button" class="btn btn-ghost" id="gateContinue" hidden>Continue to tool</button>
+    </form>
+    <div class="form-msg" id="gateMsg" role="status" aria-live="polite"></div>
+    <p class="privacy">We will email your updates. No spam.</p>
+  </div>
+</div>
+<script>
+try{
+  if(location.search.indexOf("gate=1")>-1){document.body.classList.add("gated");var ge=document.getElementById("gateEmail");if(ge)ge.focus()}
+  else if(localStorage.getItem("getpaidfast_gate_email")){document.getElementById("emailGate").hidden=true}
+  else{document.body.classList.add("gated");var ge=document.getElementById("gateEmail");if(ge)ge.focus()}
+}catch(e){document.body.classList.add("gated")}
+</script>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free sample · Start with your email</span>
+    <h1>Send the invoice. Chase less. <span class="hl">Get paid faster.</span></h1>
+    <p class="sub">GetPaidFast helps freelancers and small hotels create a professional invoice in minutes, work out late fees and rates, track who still owes you, settle partner-hotel stays, and send the right payment reminder — polite first, firm later — without the awkwardness.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#invoice">Create my invoice</a>
+      <a class="btn btn-ghost" href="#calculators">Try the calculators</a>
+      <button type="button" class="btn btn-ghost" id="installBtn">📲 Install app / Add to home screen</button>
+    </div>
+    <p class="sub" id="installHelp" style="font-size:.95rem">Install live link par hoga — GitHub par live hone ke baad link Chrome me kholo, Install dabao, home screen par icon ban jayega. Is preview ke andar install nahi hota. iPhone: Safari me Share → Add to Home Screen.</p>
+    <div class="hero-points">
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7fe0c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PDF download</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7fe0c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>USD · GBP · AUD · INR · SAR</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7fe0c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Track 5 invoices free</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7fe0c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Email + WhatsApp reminders</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ INVOICE ============ -->
+<section id="invoice">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Invoice generator</span>
+      <h2>Make a clean invoice, download the PDF</h2>
+      <p>Freelancer or hotel — pick your mode. In Hotel mode, make a guest bill or a Partner Ledger settlement when another hotel takes your guest. Totals update as you type.</p>
+    </div>
+    <div class="mode-toggle" role="tablist" aria-label="Invoice mode">
+      <button type="button" role="tab" id="modeFreelancer" aria-selected="true">Freelancer</button>
+      <button type="button" role="tab" id="modeHotel" aria-selected="false">Hotel</button>
+    </div>
+    <div class="grid2 grid-invoice">
+      <div class="card" id="invoiceFormCard">
+        <div class="field-row">
+          <div class="field"><label for="bizName">Your name / business</label><input type="text" id="bizName" placeholder="e.g. Alex Carter Studio" autocomplete="organization"></div>
+          <div class="field"><label for="bizEmail">Your email</label><input type="email" id="bizEmail" placeholder="you@studio.com" autocomplete="email"></div>
+        </div>
+        <div class="brand-box" id="brandingBox">
+          <h3>Your invoice branding</h3>
+          <p>Invoice aapke apne business / hotel naam se jayega. Naam, phone, logo aur design ek baar set karo — is browser me save rahega, har invoice par apne aap lagega.</p>
+          <div class="field-row">
+            <div class="field"><label for="bizPhone">Phone / WhatsApp</label><input type="text" id="bizPhone" placeholder="e.g. +966 5X XXX XXXX" autocomplete="tel"></div>
+            <div class="field"><label for="brandTemplate">Invoice design</label>
+              <select id="brandTemplate"><option value="simple" selected>Simple — saaf, sada</option><option value="premium">Premium — colour header</option></select>
+            </div>
+          </div>
+          <div class="field"><label for="bizAddress">Address</label><textarea id="bizAddress" placeholder="e.g. Hotel name street, Madinah" style="min-height:52px"></textarea></div>
+          <div class="field"><label for="brandLogo">Logo (optional)</label><input type="file" id="brandLogo" accept="image/*"></div>
+          <div class="logo-row" id="logoRow" hidden>
+            <img id="logoPreview" alt="Your logo preview">
+            <button type="button" class="btn btn-outline btn-sm" id="removeLogo">Remove logo</button>
+          </div>
+          <div class="field"><label>Invoice colour</label>
+            <div class="swatches" id="brandSwatches">
+              <button type="button" class="swatch" data-color="#087a5b" style="background:#087a5b" aria-label="Green" aria-pressed="true"></button>
+              <button type="button" class="swatch" data-color="#0d4a7a" style="background:#0d4a7a" aria-label="Blue" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="#7a3b0d" style="background:#7a3b0d" aria-label="Brown" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="#5b2a86" style="background:#5b2a86" aria-label="Purple" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="#8a1f2d" style="background:#8a1f2d" aria-label="Maroon" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-color="#14242f" style="background:#14242f" aria-label="Black" aria-pressed="false"></button>
+              <input type="color" id="brandColor" value="#087a5b" aria-label="Custom invoice colour">
+            </div>
+          </div>
+          <p class="hint">Preview right side live badlega. Ye branding freelancer invoice, guest bill aur partner PDF — teeno par lagegi.</p>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="clientName" id="clientNameLabel">Client name</label><input type="text" id="clientName" placeholder="e.g. Bright Dental Clinic"></div>
+          <div class="field"><label for="clientEmail" id="clientEmailLabel">Client email</label><input type="email" id="clientEmail" placeholder="client@company.com"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="invNumber">Invoice number</label><input type="text" id="invNumber"></div>
+          <div class="field"><label for="currency">Currency</label>
+            <select id="currency">
+              <option value="USD" selected>USD — US Dollar ($)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="AUD">AUD — Australian Dollar (A$)</option>
+              <option value="INR">INR — Indian Rupee (₹)</option>
+              <option value="SAR">SAR — Saudi Riyal (ر.س)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="issueDate">Issue date</label><input type="date" id="issueDate"></div>
+          <div class="field"><label for="dueDate">Due date</label><input type="date" id="dueDate"></div>
+        </div>
+
+        <div id="freelancerFields">
+          <label>Items</label>
+          <div id="items"></div>
+          <button type="button" class="btn btn-soft btn-sm" id="addItem">+ Add item</button>
+          <div class="field" style="margin-top:16px"><label for="discountPct">Discount %</label><input type="number" id="discountPct" min="0" max="100" step="0.5" value="0"></div>
+        </div>
+
+        <div id="hotelFields" hidden>
+          <div class="hotel-kind" role="tablist" aria-label="Hotel bill type">
+            <button type="button" role="tab" id="hotelGuestKind" aria-selected="true">Guest bill</button>
+            <button type="button" role="tab" id="hotelPartnerKind" aria-selected="false">Partner Ledger</button>
+          </div>
+          <div class="partner-box" id="partnerFields" hidden>
+            <h3>Partner hotel settlement</h3>
+            <p>Room nahi tha aur guest dusre hotel me ruka? Partner ka rate, advance aur balance payable yahan record karo. Selling rate aur profit sirf aapke liye hai — partner PDF/WhatsApp me nahi jayega.</p>
+            <div class="field"><label for="partnerName">Partner hotel name</label><input type="text" id="partnerName" placeholder="e.g. Noor Palace Hotel"></div>
+            <div class="field-row">
+              <div class="field"><label for="sellingRate">Your selling rate / night (optional)</label><input type="number" id="sellingRate" min="0" step="0.01" value="0"></div>
+              <div class="field"><label for="partnerStatus">Partner status</label>
+                <select id="partnerStatus"><option value="pending" selected>Pending</option><option value="paid">Paid</option></select>
+              </div>
+            </div>
+            <div class="profit-box" aria-live="polite"><b id="profitValue">Profit: —</b><div class="hint" id="profitDetail">Selling rate dalo to margin auto dikhega.</div></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="roomNumber" id="roomLabel">Room number</label><input type="text" id="roomNumber" placeholder="e.g. 204"></div>
+            <div class="field"><label for="ratePerNight" id="rateLabel">Rate per night</label><input type="number" id="ratePerNight" min="0" step="0.01" value="0"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="checkIn">Check-in date</label><input type="date" id="checkIn"></div>
+            <div class="field"><label for="checkOut">Check-out date</label><input type="date" id="checkOut"></div>
+          </div>
+          <div class="nights-box" aria-live="polite"><b id="nightsCount">0 nights</b> <span id="nightsDetail"></span></div>
+          <label>Extra charges</label>
+          <div class="field-row">
+            <div class="field"><label for="extraFood">Food</label><input type="number" id="extraFood" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="extraLaundry">Laundry</label><input type="number" id="extraLaundry" min="0" step="0.01" value="0"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="extraOther">Other charges</label><input type="number" id="extraOther" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="advancePaid" id="advanceLabel">Advance paid</label><input type="number" id="advancePaid" min="0" step="0.01" value="0"></div>
+          </div>
+        </div>
+
+        <div class="field"><label for="taxPct" id="taxLabel">Tax %</label><input type="number" id="taxPct" min="0" max="100" step="0.5" value="0"></div>
+        <div class="field"><label for="payNotes">Payment details / notes</label>
+          <textarea id="payNotes" placeholder="e.g. Pay by bank transfer to … · Please use the invoice number as your payment reference."></textarea>
+        </div>
+
+        <div class="totals" aria-live="polite">
+          <div class="row"><span id="tSubLabel">Subtotal</span><span id="tSub">—</span></div>
+          <div class="row"><span>Discount</span><span id="tDisc">—</span></div>
+          <div class="row"><span id="tTaxLabel">Tax</span><span id="tTax">—</span></div>
+          <div class="row" id="tAdvanceRow" hidden><span id="tAdvanceLabel">Advance paid</span><span id="tAdvance">—</span></div>
+          <div class="row grand"><span id="tGrandLabel">Total due</span><span id="tGrand">—</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="downloadPdf">Download PDF</button>
+          <button type="button" class="btn btn-soft" id="saveTracker">Save to tracker</button>
+          <button type="button" class="btn btn-outline" id="copyPartnerHisab" hidden>Copy WhatsApp hisab</button>
+        </div>
+        <p class="hint" style="margin-top:10px">Saved invoices stay in this browser on this device. Nothing is uploaded. To print, use your browser's Print — only the invoice sheet prints.</p>
+      </div>
+
+      <div>
+        <div class="sheet" id="sheet" aria-label="Invoice preview">
+          <div class="s-top">
+            <div>
+              <img class="s-logo" id="pLogo" alt="" hidden>
+              <div class="s-biz" id="pBiz">Your Business</div>
+              <div class="s-contact" id="pBizContact"></div>
+            </div>
+            <div class="s-meta">
+              <div style="font-family:var(--display);font-weight:800;font-size:1.15rem;color:#14242f" id="pDocTitle">INVOICE</div>
+              <div>No. <b id="pNumber">—</b></div>
+              <div>Issued <span id="pIssue">—</span></div>
+              <div>Due <span id="pDue">—</span></div>
+              <span class="due-pill" id="pDuePill"></span>
+            </div>
+          </div>
+          <div class="s-parties">
+            <div><h4 id="pBilledLabel">Billed to</h4><div id="pClient" style="font-weight:700">Client name</div><div id="pClientEmail" style="color:#54656f"></div><div id="pStay" style="color:#54656f"></div></div>
+            <div><h4 id="pAmountLabel">Amount due</h4><div id="pAmountDue">—</div></div>
+          </div>
+          <table>
+            <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+            <tbody id="pItems"></tbody>
+          </table>
+          <div class="s-totals">
+            <div class="row"><span id="pSubLabel">Subtotal</span><span id="pSub">—</span></div>
+            <div class="row" id="pDiscRow"><span>Discount</span><span id="pDisc">—</span></div>
+            <div class="row" id="pTaxRow"><span id="pTaxLabel">Tax</span><span id="pTax">—</span></div>
+            <div class="row" id="pAdvanceRow" hidden><span id="pAdvanceLabel">Advance paid</span><span id="pAdvance">—</span></div>
+            <div class="row s-grand"><span id="pGrandLabel">Total due</span><span id="pGrand">—</span></div>
+          </div>
+          <div class="s-notes" id="pNotes"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATORS ============ -->
+<section id="calculators" style="background:var(--surface2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Calculators</span>
+      <h2>Three numbers every freelancer needs</h2>
+      <p>Late fees when a client pays late, a rate that actually covers your costs, and how much to set aside for tax. Results update as you type.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Calculators">
+      <button type="button" class="tab" role="tab" data-calc="late" aria-selected="true">Late-fee calculator</button>
+      <button type="button" class="tab" role="tab" data-calc="rate" aria-selected="false">Hourly / project rate</button>
+      <button type="button" class="tab" role="tab" data-calc="tax" aria-selected="false">Tax set-aside</button>
+    </div>
+
+    <div class="card" id="calc-late">
+      <div class="grid2">
+        <div>
+          <div class="field-row">
+            <div class="field"><label for="lfAmount">Invoice amount</label><input type="number" id="lfAmount" min="0" step="0.01" value="1000"></div>
+            <div class="field"><label for="lfCurrency">Currency</label>
+              <select id="lfCurrency"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="AUD">AUD (A$)</option><option value="INR">INR (₹)</option><option value="SAR">SAR (ر.س)</option></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lfDue">Due date</label><input type="date" id="lfDue"></div>
+            <div class="field"><label for="lfPay">Paid / paying on</label><input type="date" id="lfPay"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lfRate">Late fee % per month</label><input type="number" id="lfRate" min="0" step="0.1" value="1.5"></div>
+            <div class="field"><label for="lfGrace">Grace days</label><input type="number" id="lfGrace" min="0" step="1" value="0"></div>
+          </div>
+          <p class="hint">Check your contract and local rules before charging a late fee — some places cap the rate.</p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div style="font-weight:700">Total to collect</div>
+          <div class="big" id="lfTotal">—</div>
+          <div class="lines">
+            <div><span>Days overdue</span><b id="lfDays">—</b></div>
+            <div><span>Late fee</span><b id="lfFee">—</b></div>
+            <div><span>Original amount</span><b id="lfOrig">—</b></div>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-soft btn-sm" id="lfCopy">Copy late-fee note</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="calc-rate" hidden>
+      <div class="grid2">
+        <div>
+          <div class="field-row">
+            <div class="field"><label for="rtIncome">Target monthly income</label><input type="number" id="rtIncome" min="0" step="10" value="4000"></div>
+            <div class="field"><label for="rtCurrency">Currency</label>
+              <select id="rtCurrency"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="AUD">AUD (A$)</option><option value="INR">INR (₹)</option><option value="SAR">SAR (ر.س)</option></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="rtHours">Billable hours / week</label><input type="number" id="rtHours" min="1" step="1" value="25"></div>
+            <div class="field"><label for="rtExpenses">Monthly expenses</label><input type="number" id="rtExpenses" min="0" step="10" value="500"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="rtWeeks">Weeks / month</label><input type="number" id="rtWeeks" min="1" max="5" step="0.01" value="4.33"></div>
+            <div class="field"><label for="rtTax">Tax buffer %</label><input type="number" id="rtTax" min="0" max="90" step="1" value="20"></div>
+            <div class="field"><label for="rtProject">Project hours (for quote)</label><input type="number" id="rtProject" min="0" step="1" value="20"></div>
+          </div>
+          <p class="hint">Billable hours are the hours clients actually pay for — not every hour you work. Be honest here and the rate works.</p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div style="font-weight:700">Your hourly rate</div>
+          <div class="big" id="rtHourly">—</div>
+          <div class="lines">
+            <div><span>Day rate (8 hrs)</span><b id="rtDay">—</b></div>
+            <div><span>Project quote</span><b id="rtQuote">—</b></div>
+            <div><span>Monthly billing target</span><b id="rtTarget">—</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="calc-tax" hidden>
+      <div class="grid2">
+        <div>
+          <div class="field-row">
+            <div class="field"><label for="txIncome">Income received</label><input type="number" id="txIncome" min="0" step="10" value="5000"></div>
+            <div class="field"><label for="txCurrency">Currency</label>
+              <select id="txCurrency"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="AUD">AUD (A$)</option><option value="INR">INR (₹)</option><option value="SAR">SAR (ر.س)</option></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="txRate">Set aside %</label><input type="number" id="txRate" min="0" max="100" step="1" value="25"></div>
+            <div class="field"><label for="txExpenses">Business expenses</label><input type="number" id="txExpenses" min="0" step="10" value="500"></div>
+          </div>
+          <p class="hint">A simple reserve estimate, not tax advice. Confirm your real rate with a qualified professional.</p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div style="font-weight:700">Set aside for tax</div>
+          <div class="big" id="txAside">—</div>
+          <div class="lines">
+            <div><span>Taxable base (after expenses)</span><b id="txBase">—</b></div>
+            <div><span>Safe to spend</span><b id="txKeep">—</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACKER + REMINDERS ============ -->
+<section id="tracker">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Invoice tracker + reminders</span>
+      <h2>Know who owes you. Send the right reminder.</h2>
+      <p>Save up to 5 entries free — freelancer invoices, hotel guest bills and Partner Ledger settlements — in this browser. Partner entries stay separate with total payable and paid. Then copy a Day 3, 7, 14 or 30 reminder for email or WhatsApp.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h3 style="font-size:1.1rem">Your tracked invoices</h3>
+          <span class="inv-meta" id="trackerCount">0 of 5 free</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="trackerBar" style="width:0%"></i></div>
+        <div id="trackerSummary" class="inv-meta" style="margin-top:8px"></div>
+        <div id="partnerSummary" class="inv-meta" style="margin-top:4px;font-weight:600"></div>
+        <div id="trackerList" class="tracker-list" style="margin-top:14px"></div>
+        <p class="hint" style="margin-top:12px">Saved in this browser on this device only. Clearing browser data removes them — download your PDFs as your record.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:14px">Payment reminder</h3>
+        <div class="field"><label for="remInvoice">Invoice</label><select id="remInvoice"></select></div>
+        <div class="day-tabs" role="tablist" aria-label="Reminder day">
+          <button type="button" class="day-tab" data-day="3" aria-selected="true">Day 3<small>Polite nudge</small></button>
+          <button type="button" class="day-tab" data-day="7" aria-selected="false">Day 7<small>Friendly follow-up</small></button>
+          <button type="button" class="day-tab" data-day="14" aria-selected="false">Day 14<small>Firm reminder</small></button>
+          <button type="button" class="day-tab" data-day="30" aria-selected="false">Day 30<small>Final notice</small></button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Reminder channel" style="margin-bottom:12px">
+          <button type="button" class="tab" data-channel="email" aria-selected="true">Email</button>
+          <button type="button" class="tab" data-channel="whatsapp" aria-selected="false">WhatsApp</button>
+        </div>
+        <label for="reminderText">Message — edit before you copy if you like</label>
+        <textarea id="reminderText"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyReminder">Copy message</button>
+          <a class="btn btn-outline" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+        </div>
+        <p class="hint" style="margin-top:10px">Day counts from the due date. You send it yourself — GetPaidFast never messages your client for you in the free sample.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section style="background:var(--surface2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How to use</span>
+      <h2>From finished work to paid, in four steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Create the invoice</h3><p>Pick Freelancer or Hotel mode. Hotel me guest bill ya Partner Ledger settlement banao, phir PDF download karo.</p></div>
+      <div class="step"><div class="num">2</div><h3>Save it to the tracker</h3><p>One tap saves it here. You can always see what is unpaid, overdue, or paid.</p></div>
+      <div class="step"><div class="num">3</div><h3>Send the reminder</h3><p>If the due date passes, copy the Day 3, 7, 14 or 30 message for email or WhatsApp. Polite first, firm later.</p></div>
+      <div class="step"><div class="num">4</div><h3>Mark it paid</h3><p>When the money lands, mark it paid and set aside your tax with the calculator. Done.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Start free. Upgrade when chasing payments costs you time.</h2>
+      <p>The free sample on this page is ready to use now. Pro, Agency and Lifetime are the planned paid plans — join the updates list and we will tell you the day they open. No payment is taken on this page.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <p style="color:var(--muted);font-size:.92rem">The sample you are using now</p>
+        <ul>
+          <li>Invoice generator + PDF</li>
+          <li>Freelancer, Hotel &amp; Partner Ledger modes</li>
+          <li>All 3 calculators</li>
+          <li>Track 5 invoices</li>
+          <li>Day 3/7/14/30 reminders</li>
+        </ul>
+        <a class="btn btn-outline" href="#invoice">Use it free</a>
+      </div>
+      <div class="plan pop">
+        <span class="pop-tag">Coming soon</span>
+        <h3>Pro</h3>
+        <div class="price">$9<small> / month</small></div>
+        <p style="color:var(--muted);font-size:.92rem">For busy freelancers</p>
+        <ul>
+          <li>Unlimited invoices &amp; tracking</li>
+          <li>Automatic reminder schedule</li>
+          <li>WhatsApp + email reminder templates</li>
+          <li>Partial payment tracking</li>
+          <li>Monthly income summary</li>
+        </ul>
+        <a class="btn btn-primary" href="#updates">Get Pro updates</a>
+      </div>
+      <div class="plan">
+        <h3>Agency</h3>
+        <div class="price">$19<small> / month</small></div>
+        <p style="color:var(--muted);font-size:.92rem">For small teams &amp; hotels</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Multiple businesses / properties</li>
+          <li>Team access</li>
+          <li>Client &amp; guest records</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn-outline" href="#updates">Get Agency updates</a>
+      </div>
+      <div class="plan">
+        <h3>Lifetime</h3>
+        <div class="price">$49<small> one-time</small></div>
+        <p style="color:var(--muted);font-size:.92rem">Pay once, keep it</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>One payment, no subscription</li>
+          <li>All future Pro updates</li>
+          <li>Early access to new tools</li>
+        </ul>
+        <a class="btn btn-outline" href="#updates">Get Lifetime updates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD ============ -->
+<section id="updates" style="padding-top:8px">
+  <div class="wrap">
+    <div class="lead">
+      <h2>Get Pro updates</h2>
+      <p>Tell us where to send the launch note. One email when Pro opens, plus the occasional practical tip on getting paid on time. No spam, unsubscribe any time.</p>
+      <form class="lead-form" id="leadForm" novalidate>
+        <input type="text" id="leadName" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input type="email" id="leadEmail" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">
+        <button type="submit" class="btn btn-primary" id="leadBtn">Notify me</button>
+      </form>
+      <div class="form-msg" id="leadMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered straight</h2>
+    </div>
+    <details><summary>Is GetPaidFast free to use?</summary><p>Yes — this free sample includes the invoice generator with PDF download, Freelancer and Hotel modes, all three calculators, tracking for up to 5 invoices in your browser, and the full Day 3, 7, 14 and 30 reminder sequence for email and WhatsApp.</p></details>
+    <details><summary>Do I need an account?</summary><p>No password and no card. Enter your email once to start free — we email your updates, no spam — and this browser remembers you, so you are not asked again. Tracked invoices are saved in this browser on this device only, so download your invoice PDFs as your permanent record.</p></details>
+    <details><summary>Can the invoice go in my own hotel / business name?</summary><p>Yes. In "Your invoice branding", set your business or hotel name, phone, email, address, logo, design (Simple or Premium) and colour once. It is saved in this browser and appears on the live preview, the freelancer invoice PDF, the guest bill and the partner statement. Date, invoice number and due date are filled automatically and can be edited.</p></details>
+    <details><summary>How does Hotel mode work?</summary><p>Switch to Hotel, enter the guest name, room number, check-in and check-out dates, and the rate per night. Nights are counted automatically. Add food, laundry or other charges, tax/VAT %, and any advance paid — the balance due is calculated for you and shown on the PDF.</p></details>
+    <details><summary>What is the Partner Ledger?</summary><p>When your hotel has no room and a partner hotel takes your guest, open Hotel → Partner Ledger. Enter the partner hotel, guest, room type/number, dates, partner rate per night, extras and advance paid to the partner. Nights, balance payable and your internal profit/margin calculate automatically. Download the partner settlement PDF or copy the WhatsApp hisab — your selling rate and profit are never shown to the partner.</p></details>
+    <details><summary>How do I send a payment reminder?</summary><p>Save the invoice to the tracker, pick it in the reminder box, choose Day 3, 7, 14 or 30 and Email or WhatsApp, then tap Copy and paste it into your email or chat. You always send it yourself.</p></details>
+    <details><summary>Which currencies are supported?</summary><p>USD, GBP, AUD, INR and SAR in the free sample.</p></details>
+    <details><summary>Is the tax calculator tax advice?</summary><p>No. It is a simple set-aside estimate to help you reserve money from each payment. Confirm your actual tax rate and rules with a qualified professional.</p></details>
+    <details><summary>When does Pro open, and what will it cost?</summary><p>Pro is planned at $9/month, Agency at $19/month, with a $49 one-time Lifetime option. Join the updates list above and we will email you when they open. No payment is taken on this page.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">GetPaidFast</strong> — free sample. Invoice generator, calculators, tracker and payment reminders for freelancers and small hotels.</p>
+    <p style="margin-top:8px">Calculators give estimates only and are not financial, tax or legal advice. Check your contract and local rules before charging late fees.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(cur,val){
+  try{return new Intl.NumberFormat(cur==="INR"?"en-IN":"en-US",{style:"currency",currency:cur}).format(val||0)}
+  catch(e){return cur+" "+(val||0).toFixed(2)}
+}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseDate(v){if(!v)return null;var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function fmtDate(v){var d=parseDate(v);if(!d)return "—";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function dayDiff(a,b){return Math.round((b-a)/86400000)}
+var today=new Date();today.setHours(0,0,0,0);
+
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400)}
+function copyText(text,msg){
+  function done(){toast(msg||"Copied — paste it where you need it.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — select the text and copy it manually.")}document.body.removeChild(ta)}
+}
+
+/* ---------- Mode ---------- */
+var mode="freelancer",hotelKind="guest";
+function isPartner(){return mode==="hotel"&&hotelKind==="partner"}
+function setHotelKind(k){
+  hotelKind=k;
+  var partner=k==="partner";
+  $("hotelGuestKind").setAttribute("aria-selected",String(!partner));
+  $("hotelPartnerKind").setAttribute("aria-selected",String(partner));
+  $("partnerFields").hidden=!partner;
+  $("copyPartnerHisab").hidden=!partner;
+  $("roomLabel").textContent=partner?"Room type / number":"Room number";
+  $("roomNumber").placeholder=partner?"e.g. Double · Room 204":"e.g. 204";
+  $("rateLabel").textContent=partner?"Partner rate / night":"Rate per night";
+  $("advanceLabel").textContent=partner?"Advance paid to partner":"Advance paid";
+  $("downloadPdf").textContent=partner?"Download partner PDF":"Download PDF";
+  $("saveTracker").textContent=partner?"Save partner entry":"Save to tracker";
+  if(mode==="hotel"){
+    $("clientNameLabel").textContent="Guest name";
+    $("clientEmailLabel").textContent=partner?"Guest phone (optional)":"Guest email / phone";
+    $("payNotes").placeholder=partner?"e.g. Balance payable to partner hotel after guest check-out.":"e.g. Balance payable at check-out. We accept card and cash.";
+  }
+  recalc();
+}
+function setMode(m){
+  mode=m;
+  var hotel=m==="hotel";
+  $("modeFreelancer").setAttribute("aria-selected",String(!hotel));
+  $("modeHotel").setAttribute("aria-selected",String(hotel));
+  $("freelancerFields").hidden=hotel;
+  $("hotelFields").hidden=!hotel;
+  document.querySelector('label[for="bizName"]').textContent=hotel?"Hotel name":"Your name / business";
+  $("bizName").placeholder=hotel?"e.g. Palm Court Hotel":"e.g. Alex Carter Studio";
+  $("clientNameLabel").textContent=hotel?"Guest name":"Client name";
+  $("clientName").placeholder=hotel?"e.g. Sara Ahmed":"e.g. Bright Dental Clinic";
+  $("clientEmailLabel").textContent=hotel?"Guest email / phone":"Client email";
+  $("clientEmail").placeholder=hotel?"guest@email.com or phone":"client@company.com";
+  $("taxLabel").textContent=hotel?"Tax / VAT %":"Tax %";
+  $("payNotes").placeholder=hotel?(hotelKind==="partner"?"e.g. Balance payable to partner hotel after guest check-out.":"e.g. Balance payable at check-out. We accept card and cash."):"e.g. Pay by bank transfer to … · Please use the invoice number as your payment reference.";
+  $("copyPartnerHisab").hidden=!isPartner();
+  $("downloadPdf").textContent=isPartner()?"Download partner PDF":"Download PDF";
+  $("saveTracker").textContent=isPartner()?"Save partner entry":"Save to tracker";
+  var cur=$("currency");
+  if(hotel&&cur.value==="USD")cur.value="SAR";
+  if(!hotel&&cur.value==="SAR")cur.value="USD";
+  recalc();
+}
+$("modeFreelancer").addEventListener("click",function(){setMode("freelancer")});
+$("modeHotel").addEventListener("click",function(){setMode("hotel")});
+$("hotelGuestKind").addEventListener("click",function(){setHotelKind("guest")});
+$("hotelPartnerKind").addEventListener("click",function(){setHotelKind("partner")});
+
+/* ---------- Items ---------- */
+function addItem(desc,qty,rate){
+  var row=document.createElement("div");row.className="item-row";
+  row.innerHTML='<div><label>Description</label><input type="text" class="it-desc" placeholder="e.g. Website design"></div>'+
+    '<div><label>Qty</label><input type="number" class="it-qty" min="0" step="0.5"></div>'+
+    '<div><label>Rate</label><input type="number" class="it-rate" min="0" step="0.01"></div>'+
+    '<button type="button" class="icon-btn it-remove" aria-label="Remove item">×</button>';
+  row.querySelector(".it-desc").value=desc||"";
+  row.querySelector(".it-qty").value=qty==null?1:qty;
+  row.querySelector(".it-rate").value=rate==null?"":rate;
+  row.querySelector(".it-remove").addEventListener("click",function(){
+    if(document.querySelectorAll(".item-row").length<=1){toast("An invoice needs at least one item.");return}
+    row.remove();recalc();
+  });
+  $("items").appendChild(row);
+}
+$("addItem").addEventListener("click",function(){addItem("",1,"");recalc()});
+function collectItems(){
+  var out=[];
+  document.querySelectorAll(".item-row").forEach(function(r){
+    var q=Math.max(parseFloat(r.querySelector(".it-qty").value)||0,0);
+    var rate=Math.max(parseFloat(r.querySelector(".it-rate").value)||0,0);
+    out.push({desc:r.querySelector(".it-desc").value.trim(),qty:q,rate:rate,amount:q*rate});
+  });
+  return out;
+}
+
+/* ---------- Invoice calc + preview ---------- */
+function hotelNights(){
+  var ci=parseDate($("checkIn").value),co=parseDate($("checkOut").value);
+  if(!ci||!co)return 0;
+  return dayDiff(ci,co);
+}
+/* ---------- Invoice branding (saved in this browser) ---------- */
+var BRAND_KEY="getpaidfast_branding_v1",brandLogoData="";
+function brandState(){
+  return{name:$("bizName").value.trim(),email:$("bizEmail").value.trim(),phone:$("bizPhone").value.trim(),
+    address:$("bizAddress").value.trim(),logo:brandLogoData,template:$("brandTemplate").value,color:$("brandColor").value};
+}
+function saveBranding(){try{localStorage.setItem(BRAND_KEY,JSON.stringify(brandState()))}catch(e){}}
+function applyBranding(){
+  var b=brandState(),sheet=$("sheet");
+  sheet.dataset.template=b.template;
+  sheet.style.setProperty("--brand",b.color);
+  var lines=[b.email,b.phone,b.address].filter(function(x){return x});
+  $("pBizContact").textContent=lines.join("\n");
+  var img=$("pLogo");
+  if(b.logo){img.src=b.logo;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}
+  $("logoRow").hidden=!b.logo;
+  if(b.logo)$("logoPreview").src=b.logo;
+  document.querySelectorAll("#brandSwatches .swatch").forEach(function(sw){
+    sw.setAttribute("aria-pressed",sw.dataset.color.toLowerCase()===b.color.toLowerCase()?"true":"false");
+  });
+}
+function loadBranding(){
+  try{
+    var b=JSON.parse(localStorage.getItem(BRAND_KEY)||"null");
+    if(!b)return;
+    if(b.name)$("bizName").value=b.name;
+    if(b.email)$("bizEmail").value=b.email;
+    if(b.phone)$("bizPhone").value=b.phone;
+    if(b.address)$("bizAddress").value=b.address;
+    if(b.template)$("brandTemplate").value=b.template;
+    if(b.color)$("brandColor").value=b.color;
+    if(b.logo)brandLogoData=b.logo;
+  }catch(e){}
+}
+document.querySelectorAll("#brandSwatches .swatch").forEach(function(sw){
+  sw.addEventListener("click",function(){$("brandColor").value=sw.dataset.color;saveBranding();applyBranding()});
+});
+$("brandColor").addEventListener("input",function(){saveBranding();applyBranding()});
+$("brandTemplate").addEventListener("change",function(){saveBranding();applyBranding()});
+$("removeLogo").addEventListener("click",function(){brandLogoData="";$("brandLogo").value="";saveBranding();applyBranding();toast("Logo removed.")});
+$("brandLogo").addEventListener("change",function(){
+  var file=this.files&&this.files[0];if(!file)return;
+  if(file.type.indexOf("image/")!==0){toast("Please choose an image file for the logo.");return}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var scale=Math.min(1,420/img.width,220/img.height);
+    var cv=document.createElement("canvas");
+    cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+    var ctx=cv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    brandLogoData=cv.toDataURL("image/jpeg",0.88);
+    URL.revokeObjectURL(url);saveBranding();applyBranding();
+    toast("Logo saved — ab har invoice par lagega.");
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);toast("Logo load nahi huwa — dusri image try karo.")};
+  img.src=url;
+});
+function calculate(){
+  var cur=$("currency").value,taxPct=clamp(num("taxPct"),0,100);
+  var lines=[],subtotal=0,discount=0,advance=0,nights=0;
+  if(mode==="hotel"){
+    nights=hotelNights();
+    var rate=Math.max(num("ratePerNight"),0),roomCharge=Math.max(nights,0)*rate;
+    var roomLabel="Room "+($("roomNumber").value.trim()||"—")+" — "+Math.max(nights,0)+(nights===1?" night":" nights");
+    lines.push({desc:roomLabel,qty:Math.max(nights,0),rate:rate,amount:roomCharge});
+    [["Food","extraFood"],["Laundry","extraLaundry"],["Other charges","extraOther"]].forEach(function(x){
+      var v=num(x[1]);if(v>0)lines.push({desc:x[0],qty:1,rate:v,amount:v});
+    });
+    subtotal=lines.reduce(function(a,l){return a+l.amount},0);
+    advance=Math.max(num("advancePaid"),0);
+  }else{
+    lines=collectItems();
+    subtotal=lines.reduce(function(a,l){return a+l.amount},0);
+    discount=subtotal*clamp(num("discountPct"),0,100)/100;
+  }
+  var tax=(subtotal-discount)*taxPct/100;
+  var total=subtotal-discount+tax;
+  var grand=Math.max(total-advance,0),overpaid=Math.max(advance-total,0);
+  var partnerRate=mode==="hotel"?Math.max(num("ratePerNight"),0):0;
+  var sellingRate=isPartner()?Math.max(num("sellingRate"),0):0;
+  var roomCost=Math.max(nights,0)*partnerRate;
+  var sellingRoom=Math.max(nights,0)*sellingRate;
+  var profit=sellingRate>0?sellingRoom-roomCost:null;
+  var marginPct=profit!==null&&sellingRoom>0?profit/sellingRoom*100:null;
+  return{overpaid:overpaid,cur:cur,lines:lines,subtotal:subtotal,discount:discount,tax:tax,taxPct:taxPct,total:total,advance:advance,grand:grand,nights:nights,
+    partnerRate:partnerRate,sellingRate:sellingRate,roomCost:roomCost,sellingRoom:sellingRoom,profit:profit,marginPct:marginPct};
+}
+function recalc(){
+  var c=calculate(),hotel=mode==="hotel",partner=isPartner();
+  /* nights box */
+  if(hotel){
+    var n=c.nights;
+    $("nightsCount").textContent=n>0?n+(n===1?" night":" nights"):"0 nights";
+    $("nightsDetail").textContent=n>0
+      ?"· "+fmtDate($("checkIn").value)+" → "+fmtDate($("checkOut").value)+" · room "+fmt(c.cur,n*num("ratePerNight"))
+      :"· check-out must be after check-in";
+  }
+  /* internal partner profit — never on partner PDF/WhatsApp */
+  if(partner){
+    if(c.profit===null){
+      $("profitValue").textContent="Profit: —";
+      $("profitDetail").textContent="Selling rate dalo to margin auto dikhega. Partner ko ye nahi dikhega.";
+    }else{
+      $("profitValue").textContent="Profit: "+fmt(c.cur,c.profit)+(c.marginPct!==null?" ("+c.marginPct.toFixed(1)+"% margin)":"");
+      $("profitDetail").textContent="Selling room "+fmt(c.cur,c.sellingRoom)+" − partner room cost "+fmt(c.cur,c.roomCost)+". Extra charges pass-through maane gaye hain. Partner ko ye nahi dikhega.";
+    }
+  }
+  /* form totals */
+  $("tSubLabel").textContent=partner?"Subtotal payable":"Subtotal";
+  $("tSub").textContent=fmt(c.cur,c.subtotal);
+  $("tTaxLabel").textContent=(hotel?"Tax / VAT":"Tax")+(c.taxPct?" ("+c.taxPct+"%)":"");
+  $("tTax").textContent=fmt(c.cur,c.tax);
+  $("tAdvanceRow").hidden=!hotel;
+  $("tAdvanceLabel").textContent=partner?"Advance paid to partner":"Advance paid";
+  $("tAdvance").textContent="− "+fmt(c.cur,c.advance);
+  $("tGrandLabel").textContent=partner?"Balance payable":hotel?"Balance due":"Total due";
+  $("tGrand").textContent=fmt(c.cur,c.grand)+(c.overpaid>0?" (overpaid "+fmt(c.cur,c.overpaid)+")":"");
+  var discRow=$("tSub").parentNode.nextElementSibling;
+  if(hotel){discRow.querySelector("span").textContent="Total incl. tax";$("tDisc").textContent=fmt(c.cur,c.total)}
+  else{discRow.querySelector("span").textContent="Discount"+(num("discountPct")?" ("+num("discountPct")+"%)":"");$("tDisc").textContent="− "+fmt(c.cur,c.discount)}
+  /* preview */
+  $("pDocTitle").textContent=partner?"PARTNER STATEMENT":"INVOICE";
+  $("pBiz").textContent=$("bizName").value.trim()||(hotel?"Your Hotel":"Your Business");
+  applyBranding();
+  $("pNumber").textContent=$("invNumber").value.trim()||"—";
+  $("pIssue").textContent=fmtDate($("issueDate").value);
+  $("pDue").textContent=fmtDate($("dueDate").value);
+  var due=parseDate($("dueDate").value),pill=$("pDuePill");
+  if(due){var dd=dayDiff(today,due);
+    pill.textContent=dd>0?"Due in "+dd+(dd===1?" day":" days"):dd===0?"Due today":"Overdue by "+(-dd)+(-dd===1?" day":" days");
+  }else pill.textContent="";
+  $("pBilledLabel").textContent=partner?"Partner hotel":hotel?"Guest":"Billed to";
+  $("pClient").textContent=partner?($("partnerName").value.trim()||"Partner hotel"):($("clientName").value.trim()||(hotel?"Guest name":"Client name"));
+  $("pClientEmail").textContent=partner?("Guest: "+($("clientName").value.trim()||"—")):$("clientEmail").value.trim();
+  $("pStay").textContent=hotel?(($("roomNumber").value.trim()?(partner?"Room ":"Room ")+$("roomNumber").value.trim():"Room —")+" · "+Math.max(c.nights,0)+(c.nights===1?" night":" nights")+" · "+fmtDate($("checkIn").value)+" → "+fmtDate($("checkOut").value)):"";
+  $("pAmountLabel").textContent=partner?"Balance payable":hotel?"Balance due":"Amount due";
+  $("pAmountDue").textContent=fmt(c.cur,c.grand);
+  $("pItems").innerHTML=c.lines.map(function(l){
+    return "<tr><td>"+esc(l.desc||"Item")+"</td><td class='r'>"+l.qty+"</td><td class='r'>"+fmt(c.cur,l.rate)+"</td><td class='r'>"+fmt(c.cur,l.amount)+"</td></tr>";
+  }).join("");
+  $("pSubLabel").textContent=partner?"Subtotal payable":"Subtotal";
+  $("pSub").textContent=fmt(c.cur,c.subtotal);
+  if(hotel){$("pDiscRow").querySelector("span").textContent="Total incl. tax";$("pDisc").textContent=fmt(c.cur,c.total)}
+  else{$("pDiscRow").querySelector("span").textContent="Discount"+(num("discountPct")?" ("+num("discountPct")+"%)":"");$("pDisc").textContent="− "+fmt(c.cur,c.discount)}
+  $("pTaxLabel").textContent=(hotel?"Tax / VAT":"Tax")+(c.taxPct?" ("+c.taxPct+"%)":"");
+  $("pTax").textContent=fmt(c.cur,c.tax);
+  $("pAdvanceRow").hidden=!hotel;
+  $("pAdvanceLabel").textContent=partner?"Advance paid to partner":"Advance paid";
+  $("pAdvance").textContent="− "+fmt(c.cur,c.advance);
+  $("pGrandLabel").textContent=partner?"Balance payable":hotel?"Balance due":"Total due";
+  $("pGrand").textContent=fmt(c.cur,c.grand)+(c.overpaid>0?" (overpaid "+fmt(c.cur,c.overpaid)+")":"");
+  $("pNotes").textContent=$("payNotes").value.trim();
+  updateReminder();
+  return c;
+}
+
+/* ---------- PDF ---------- */
+function pdfSafe(s){
+  return String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7E]/g,"").replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+}
+function moneyPlain(cur,v){return cur+" "+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function brandLogoDims(bin){
+  var i=2;
+  while(i<bin.length-9){
+    if(bin.charCodeAt(i)!==255){i++;continue}
+    var marker=bin.charCodeAt(i+1);
+    if(marker===192||marker===193||marker===194){
+      var h=(bin.charCodeAt(i+5)<<8)+bin.charCodeAt(i+6);
+      var w=(bin.charCodeAt(i+7)<<8)+bin.charCodeAt(i+8);
+      return[w,h];
+    }
+    var len=(bin.charCodeAt(i+2)<<8)+bin.charCodeAt(i+3);
+    if(len<2)return null;
+    i+=2+len;
+  }
+  return null;
+}
+function downloadPdf(){
+  var c=calculate(),hotel=mode==="hotel",partner=isPartner();
+  var L=[];
+  L.push({t:($("bizName").value.trim()||(hotel?"Your Hotel":"Your Business")),big:true,brand:true});
+  if($("bizEmail").value.trim())L.push({t:$("bizEmail").value.trim()});
+  if($("bizPhone").value.trim())L.push({t:$("bizPhone").value.trim()});
+  if($("bizAddress").value.trim())$("bizAddress").value.trim().split("\n").forEach(function(x){L.push({t:x})});
+  L.push({t:""});
+  L.push({t:(partner?"PARTNER STATEMENT ":"INVOICE ")+($("invNumber").value.trim()||""),big:true});
+  L.push({t:"Issued: "+fmtDate($("issueDate").value)+"    Due: "+fmtDate($("dueDate").value)});
+  L.push({t:""});
+  if(partner){
+    L.push({t:"Partner hotel: "+($("partnerName").value.trim()||"-")});
+    L.push({t:"Guest: "+($("clientName").value.trim()||"-")});
+  }else{
+    L.push({t:(hotel?"Guest: ":"Billed to: ")+($("clientName").value.trim()||"-")});
+    if($("clientEmail").value.trim())L.push({t:$("clientEmail").value.trim()});
+  }
+  if(hotel)L.push({t:"Room "+($("roomNumber").value.trim()||"-")+" | "+Math.max(c.nights,0)+" nights | "+fmtDate($("checkIn").value)+" to "+fmtDate($("checkOut").value)});
+  L.push({t:""});
+  L.push({t:"----------------------------------------------"});
+  c.lines.forEach(function(l){
+    L.push({t:(l.desc||"Item")+"  x"+l.qty+" @ "+moneyPlain(c.cur,l.rate)+"  =  "+moneyPlain(c.cur,l.amount)});
+  });
+  L.push({t:"----------------------------------------------"});
+  L.push({t:(partner?"Subtotal payable: ":"Subtotal: ")+moneyPlain(c.cur,c.subtotal)});
+  if(!hotel&&c.discount>0)L.push({t:"Discount: - "+moneyPlain(c.cur,c.discount)});
+  if(c.tax>0)L.push({t:(hotel?"Tax / VAT":"Tax")+" ("+c.taxPct+"%): "+moneyPlain(c.cur,c.tax)});
+  if(hotel){
+    L.push({t:"Total incl. tax: "+moneyPlain(c.cur,c.total)});
+    if(c.advance>0)L.push({t:(partner?"Advance paid to partner: - ":"Advance paid: - ")+moneyPlain(c.cur,c.advance)});
+    L.push({t:(partner?"BALANCE PAYABLE: ":"BALANCE DUE: ")+moneyPlain(c.cur,c.grand),big:true});
+    if(c.overpaid>0)L.push({t:"Overpaid / refund due: "+moneyPlain(c.cur,c.overpaid)});
+  }else{
+    L.push({t:"TOTAL DUE: "+moneyPlain(c.cur,c.grand),big:true});
+  }
+  if($("payNotes").value.trim()){L.push({t:""});$("payNotes").value.trim().split("\n").forEach(function(x){L.push({t:x})})}
+  L.push({t:""});L.push({t:"Thank you."});
+  var hex=$("brandColor").value.replace("#","");
+  var rgb=[0,2,4].map(function(i){return (parseInt(hex.substr(i,2),16)/255).toFixed(3)}).join(" ");
+  var premium=$("brandTemplate").value==="premium";
+  /* wrap long lines + paginate so nothing runs off the page */
+  var wrapped=[];
+  L.forEach(function(line){
+    var text=pdfSafe(line.t),max=line.big?52:88;
+    if(text.length<=max){wrapped.push(line);return}
+    var words=text.split(" "),cur="";
+    words.forEach(function(w){
+      while(w.length>max){if(cur){wrapped.push({t:cur,big:line.big,brand:line.brand});cur=""}wrapped.push({t:w.slice(0,max),big:line.big,brand:line.brand});w=w.slice(max)}
+      if((cur+" "+w).trim().length>max){wrapped.push({t:cur,big:line.big,brand:line.brand});cur=w}
+      else cur=(cur+" "+w).trim();
+    });
+    if(cur||!words.length)wrapped.push({t:cur,big:line.big,brand:line.brand});
+  });
+  var pages=[],perPage=36;
+  for(var pi=0;pi<wrapped.length;pi+=perPage)pages.push(wrapped.slice(pi,pi+perPage));
+  if(!pages.length)pages=[[]];
+  var logoBin="",logoW=0,logoH=0;
+  if(brandLogoData.indexOf("data:image/jpeg;base64,")===0){
+    try{
+      logoBin=atob(brandLogoData.split(",")[1]);
+      var dims=brandLogoDims(logoBin);
+      if(dims){logoW=dims[0];logoH=dims[1]}else logoBin="";
+    }catch(e){logoBin=""}
+  }
+  function pageStream(lines,first){
+    var stream="";
+    if(first&&logoBin){
+      var dw=Math.min(150,logoW),dh=dw*logoH/logoW;
+      if(dh>64){dh=64;dw=dh*logoW/logoH}
+      stream+="q "+dw.toFixed(1)+" 0 0 "+dh.toFixed(1)+" "+(539-dw).toFixed(1)+" "+(806-dh).toFixed(1)+" cm /Im1 Do Q ";
+    }
+    if(premium)stream+="q "+rgb+" rg 0 828 595 14 re f Q ";
+    stream+="BT 56 780 Td ";
+    lines.forEach(function(line,i){
+      if(i>0)stream+="0 -"+(line.big?26:19)+" Td ";
+      if(line.brand)stream+=rgb+" rg ";
+      stream+=(line.big?"/F2 16 Tf ":"/F1 11 Tf ")+"("+pdfSafe(line.t)+") Tj ";
+      if(line.brand)stream+="0 0 0 rg ";
+    });
+    stream+="ET";
+    return stream;
+  }
+  /* objects: 1 catalog, 2 pages, 3 font, 4 bold, 5 logo(optional), then page/content pairs */
+  var fontId=3,boldId=4,logoId=logoBin?5:0,nextId=logoBin?6:5;
+  var pageIds=[],contentIds=[];
+  pages.forEach(function(){pageIds.push(nextId++);contentIds.push(nextId++)});
+  var objs={};
+  objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
+  objs[2]="<< /Type /Pages /Kids ["+pageIds.map(function(id){return id+" 0 R"}).join(" ")+"] /Count "+pages.length+" >>";
+  objs[fontId]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+  objs[boldId]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>";
+  if(logoBin)objs[logoId]="<< /Type /XObject /Subtype /Image /Width "+logoW+" /Height "+logoH+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+logoBin.length+" >>\nstream\n"+logoBin+"\nendstream";
+  pages.forEach(function(lines,i){
+    var st=pageStream(lines,i===0);
+    objs[pageIds[i]]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents "+contentIds[i]+" 0 R /Resources << /Font << /F1 "+fontId+" 0 R /F2 "+boldId+" 0 R >>"+(logoBin?" /XObject << /Im1 "+logoId+" 0 R >>":"")+" >> >>";
+    objs[contentIds[i]]="<< /Length "+st.length+" >>\nstream\n"+st+"\nendstream";
+  });
+  var totalObjs=nextId-1;
+  var pdf="%PDF-1.4\n",offsets=[];
+  for(var oi=1;oi<=totalObjs;oi++){offsets[oi]=pdf.length;pdf+=oi+" 0 obj\n"+objs[oi]+"\nendobj\n"}
+  var xref=pdf.length;
+  pdf+="xref\n0 "+(totalObjs+1)+"\n0000000000 65535 f \n";
+  for(var oj=1;oj<=totalObjs;oj++)pdf+=String(offsets[oj]).padStart(10,"0")+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(totalObjs+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  var bytes=new Uint8Array(pdf.length);
+  for(var bi=0;bi<pdf.length;bi++)bytes[bi]=pdf.charCodeAt(bi)&255;
+  var blob=new Blob([bytes],{type:"application/pdf"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=(($("invNumber").value.trim()||"invoice").replace(/[^A-Za-z0-9._-]+/g,"-"))+".pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast(partner?"Partner PDF downloaded. Send it to the partner hotel.":"PDF downloaded. Send it to your "+(hotel?"guest":"client")+".");
+}
+$("downloadPdf").addEventListener("click",downloadPdf);
+function partnerHisabText(d){
+  /* Internal selling rate/profit deliberately excluded. */
+  var lines=[];
+  lines.push("Assalamualaikum "+(d.partner||"Partner Hotel")+",");
+  lines.push("");
+  lines.push("Guest stay hisab — "+(d.number||""));
+  lines.push("Guest: "+(d.guest||"-"));
+  lines.push("Room: "+(d.room||"-"));
+  lines.push("Check-in: "+fmtDate(d.checkIn)+" | Check-out: "+fmtDate(d.checkOut)+" | "+d.nights+(d.nights===1?" night":" nights"));
+  lines.push("Partner rate: "+fmt(d.currency,d.partnerRate)+" x "+d.nights+" = "+fmt(d.currency,d.roomCost));
+  if(d.extras>0)lines.push("Extra charges: "+fmt(d.currency,d.extras));
+  if(d.tax>0)lines.push("Tax/VAT: "+fmt(d.currency,d.tax));
+  lines.push("Total payable: "+fmt(d.currency,d.total));
+  if(d.advance>0)lines.push("Advance paid: "+fmt(d.currency,d.advance));
+  lines.push("Balance payable: "+fmt(d.currency,d.balance));
+  lines.push("Status: "+(d.status==="paid"?"Paid":"Pending"));
+  lines.push("");
+  lines.push("Please confirm this hisab. Shukriya.");
+  var sender=$("bizName").value.trim();
+  if(sender)lines.push("— "+sender);
+  return lines.join("\n");
+}
+function currentPartnerData(){
+  var c=calculate();
+  var extras=Math.max(c.subtotal-c.roomCost,0);
+  return{partner:$("partnerName").value.trim(),guest:$("clientName").value.trim(),room:$("roomNumber").value.trim(),
+    checkIn:$("checkIn").value,checkOut:$("checkOut").value,nights:Math.max(c.nights,0),partnerRate:c.partnerRate,
+    roomCost:c.roomCost,extras:extras,tax:c.tax,total:c.total,advance:c.advance,balance:c.grand,
+    currency:c.cur,number:$("invNumber").value.trim(),status:$("partnerStatus").value};
+}
+$("copyPartnerHisab").addEventListener("click",function(){
+  if(!$("partnerName").value.trim()){toast("Partner hotel name add karo, phir hisab copy hoga.");$("partnerName").focus();return}
+  if(hotelNights()<=0){toast("Check the dates — check-out must be after check-in.");return}
+  copyText(partnerHisabText(currentPartnerData()),"WhatsApp hisab copied — partner ko paste kar do.");
+});
+
+/* ---------- Tracker ---------- */
+var STORE_KEY="getpaidfast_invoices_v1",MAX_FREE=5,memoryStore=null;
+function loadInvoices(){
+  try{var raw=localStorage.getItem(STORE_KEY);var v=raw?JSON.parse(raw):[];return Array.isArray(v)?v.filter(function(x){return x&&typeof x==="object"&&x.id&&x.number}):[]}
+  catch(e){return memoryStore||[]}
+}
+function saveInvoices(list){
+  memoryStore=list;
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(list))}catch(e){}
+}
+function statusOf(inv){
+  if(inv.mode==="partner")return inv.status==="paid"?"paid":"pending";
+  if(inv.status==="paid")return"paid";
+  var due=parseDate(inv.due);
+  return due&&due<today?"overdue":"unpaid";
+}
+function moneyByCurrency(list,amountOf){
+  var by={};
+  list.forEach(function(x){by[x.currency]=(by[x.currency]||0)+amountOf(x)});
+  var txt=Object.keys(by).map(function(k){return fmt(k,by[k])}).join(" + ");
+  return txt||fmt("USD",0);
+}
+function trackerCard(inv){
+  var st=statusOf(inv),due=parseDate(inv.due),partner=inv.mode==="partner";
+  var when=partner?(st==="paid"?"Paid to partner":"Pending payable")
+    :st==="paid"?"Paid":due?(dayDiff(today,due)>=0?"Due in "+dayDiff(today,due)+"d":"Overdue "+(-dayDiff(today,due))+"d"):"";
+  var meta=partner
+    ?[inv.number,"Partner Ledger","Guest "+(inv.guest||"-"),inv.room?"Room "+inv.room:"",inv.nights+(inv.nights===1?" night":" nights"),fmtDate(inv.checkIn)+" → "+fmtDate(inv.checkOut),when].filter(Boolean).join(" · ")
+    :[inv.number,inv.mode==="hotel"?"Hotel"+(inv.room?" · Room "+inv.room:""):"Freelancer","Due "+fmtDate(inv.due),when].filter(Boolean).join(" · ");
+  var detail=partner
+    ?'<div class="inv-meta">Partner rate '+fmt(inv.currency,inv.partnerRate)+' × '+inv.nights+' · Total payable '+fmt(inv.currency,inv.total)+' · Advance '+fmt(inv.currency,inv.advance)+'</div>'
+    :"";
+  return '<div class="inv-card" data-id="'+inv.id+'">'+
+    '<div class="inv-top"><div><div class="inv-client">'+esc(inv.client)+'</div><div class="inv-meta">'+esc(meta)+'</div>'+detail+'</div>'+
+    '<div style="text-align:right"><div class="inv-amt">'+fmt(inv.currency,inv.amount)+'</div><span class="badge badge-'+st+'">'+st.toUpperCase()+'</span></div></div>'+
+    '<div class="inv-actions">'+
+      (partner
+        ?'<button type="button" class="btn btn-soft btn-sm act-hisab">Copy WhatsApp hisab</button>'
+        :'<button type="button" class="btn btn-soft btn-sm act-remind">Reminder</button>')+
+      '<button type="button" class="btn btn-outline btn-sm act-toggle">'+(st==="paid"?(partner?"Mark pending":"Mark unpaid"):"Mark paid")+'</button>'+
+      '<button type="button" class="btn btn-outline btn-sm act-delete">Delete</button>'+
+    '</div></div>';
+}
+function renderTracker(){
+  var list=loadInvoices();
+  var partnerList=list.filter(function(x){return x.mode==="partner"});
+  var invoiceList=list.filter(function(x){return x.mode!=="partner"});
+  $("trackerCount").textContent=list.length+" of "+MAX_FREE+" free";
+  var overdueN=invoiceList.filter(function(x){return statusOf(x)==="overdue"}).length;
+  var paidN=invoiceList.filter(function(x){return statusOf(x)==="paid"}).length;
+  var outTxt=moneyByCurrency(invoiceList.filter(function(x){return statusOf(x)!=="paid"}),function(x){return x.amount});
+  $("trackerSummary").textContent=invoiceList.length?("Invoices outstanding: "+outTxt+" · Overdue: "+overdueN+" · Paid: "+paidN):"";
+  if(partnerList.length){
+    var payableTxt=moneyByCurrency(partnerList.filter(function(x){return statusOf(x)==="pending"}),function(x){return x.amount});
+    var partnerPaidTxt=moneyByCurrency(partnerList,function(x){return statusOf(x)==="paid"?x.total:(x.advance||0)});
+    $("partnerSummary").textContent="Partner Ledger — Balance payable: "+payableTxt+" · Paid to partners: "+partnerPaidTxt;
+  }else $("partnerSummary").textContent="";
+  $("trackerBar").style.width=(list.length/MAX_FREE*100)+"%";
+  var box=$("trackerList");
+  if(!list.length){
+    box.innerHTML='<div class="empty">No entries tracked yet.<br>Create one above and tap <strong>Save to tracker</strong>.</div>';
+  }else{
+    var html="";
+    if(partnerList.length)html+='<div class="tracker-group">Partner Ledger entries</div>'+partnerList.map(trackerCard).join("");
+    if(invoiceList.length)html+='<div class="tracker-group">Invoices</div>'+invoiceList.map(trackerCard).join("");
+    box.innerHTML=html;
+    box.querySelectorAll(".inv-card").forEach(function(card){
+      var id=card.getAttribute("data-id");
+      card.querySelector(".act-toggle").addEventListener("click",function(){
+        var l=loadInvoices();
+        l.forEach(function(x){
+          if(x.id===id)x.status=x.status==="paid"?(x.mode==="partner"?"pending":"unpaid"):"paid";
+        });
+        saveInvoices(l);renderTracker();toast("Status updated.");
+      });
+      card.querySelector(".act-delete").addEventListener("click",function(){
+        saveInvoices(loadInvoices().filter(function(x){return x.id!==id}));
+        renderTracker();toast("Removed from tracker.");
+      });
+      var remindBtn=card.querySelector(".act-remind");
+      if(remindBtn)remindBtn.addEventListener("click",function(){
+        $("remInvoice").value=id;updateReminder();
+        $("reminderText").scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      var hisabBtn=card.querySelector(".act-hisab");
+      if(hisabBtn)hisabBtn.addEventListener("click",function(){
+        var found=null;loadInvoices().forEach(function(x){if(x.id===id)found=x});
+        if(!found)return;
+        copyText(partnerHisabText({partner:found.client,guest:found.guest,room:found.room,checkIn:found.checkIn,checkOut:found.checkOut,
+          nights:found.nights,partnerRate:found.partnerRate,roomCost:found.roomCost,extras:found.extras,tax:found.tax,
+          total:found.total,advance:found.advance,balance:found.amount,currency:found.currency,number:found.number,
+          status:statusOf(found)}),"WhatsApp hisab copied — partner ko paste kar do.");
+      });
+    });
+  }
+  var sel=$("remInvoice"),prev=sel.value;
+  sel.innerHTML='<option value="current">Current invoice above (not saved)</option>'+invoiceList.map(function(inv){
+    return '<option value="'+inv.id+'">'+esc(inv.client)+" — "+fmt(inv.currency,inv.amount)+" ("+esc(inv.number)+")</option>";
+  }).join("");
+  if(prev&&sel.querySelector('option[value="'+prev+'"]'))sel.value=prev;
+  updateReminder();
+}
+$("saveTracker").addEventListener("click",function(){
+  var c=calculate(),partner=isPartner();
+  var client=partner?$("partnerName").value.trim():$("clientName").value.trim();
+  var guest=$("clientName").value.trim();
+  if(partner&&!client){toast("Partner hotel name add karo, phir save hoga.");$("partnerName").focus();return}
+  if(!guest){toast("Add the "+(mode==="hotel"?"guest":"client")+" name first, then save.");$("clientName").focus();return}
+  if(partner&&c.partnerRate<=0){toast("Partner rate add karo, phir save hoga.");$("ratePerNight").focus();return}
+  if(!partner&&c.grand<=0){toast("The amount due is zero — add items or charges first.");return}
+  if(partner&&c.total<=0){toast("Total payable zero hai — partner rate ya charges add karo.");return}
+  if(mode==="hotel"&&c.nights<=0){toast("Check the dates — check-out must be after check-in.");return}
+  var list=loadInvoices(),number=$("invNumber").value.trim();
+  var existing=null;
+  list.forEach(function(x){if(x.number===number)existing=x});
+  if(existing&&(existing.mode!==(partner?"partner":mode)||existing.client!==client)){toast("Invoice number "+number+" pehle se tracker me hai — number badal kar save karo.");$("invNumber").focus();return}
+  var entry={id:existing?existing.id:"inv"+Date.now(),number:number,client:client,
+    email:$("clientEmail").value.trim(),amount:Math.round(c.grand*100)/100,currency:c.cur,
+    due:partner?$("checkOut").value:$("dueDate").value,issue:$("issueDate").value,mode:partner?"partner":mode,
+    room:mode==="hotel"?$("roomNumber").value.trim():"",
+    guest:partner?guest:"",checkIn:partner?$("checkIn").value:"",checkOut:partner?$("checkOut").value:"",
+    nights:partner?Math.max(c.nights,0):0,partnerRate:partner?c.partnerRate:0,roomCost:partner?c.roomCost:0,
+    extras:partner?Math.max(c.subtotal-c.roomCost,0):0,tax:partner?c.tax:0,total:partner?c.total:c.grand,
+    advance:partner?c.advance:0,
+    status:partner?(c.grand<=0?"paid":$("partnerStatus").value):(existing&&existing.mode!=="partner"?existing.status:"unpaid")};
+  if(existing){list=list.map(function(x){return x.id===existing.id?entry:x});toast((partner?"Partner entry":"Tracker")+" updated for "+number+".")}
+  else{
+    if(list.length>=MAX_FREE){toast("Free tracker is full (5 entries). Delete one, or join Pro updates for unlimited tracking.");return}
+    list.unshift(entry);toast(partner?"Partner entry saved. Balance payable tracker me dikhega.":"Saved to tracker. Find it below with its reminder.");
+  }
+  saveInvoices(list);renderTracker();
+  if(!partner){$("remInvoice").value=entry.id;updateReminder()}
+  bumpInvoiceNumber();
+});
+function bumpInvoiceNumber(){
+  var v=$("invNumber").value.trim(),m=v.match(/^(.*?)(\d+)$/);
+  if(m)$("invNumber").value=m[1]+String(parseInt(m[2],10)+1).padStart(m[2].length,"0");
+}
+
+/* ---------- Reminders ---------- */
+var remDay=3,remChannel="email";
+function reminderData(){
+  var sel=$("remInvoice").value,list=loadInvoices(),found=null;
+  list.forEach(function(x){if(x.id===sel)found=x});
+  if(found)return found;
+  var c=calculate();
+  return{client:$("clientName").value.trim()||"there",amount:c.grand,currency:c.cur,
+    number:$("invNumber").value.trim(),due:$("dueDate").value,mode:mode};
+}
+function buildReminder(){
+  if(isPartner()&&$("remInvoice").value==="current")return partnerHisabText(currentPartnerData());
+  var d=reminderData();
+  var first=(d.client||"there").split(" ")[0];
+  var amount=fmt(d.currency,d.amount),due=fmtDate(d.due);
+  var sender=$("bizName").value.trim();
+  var sign=sender?"\n\nThank you,\n"+sender:"\n\nThank you";
+  var email,wa;
+  if(remDay===3){
+    email="Subject: Gentle reminder — invoice "+d.number+"\n\nHi "+first+",\n\nI hope you are well. Just a gentle reminder that invoice "+d.number+" for "+amount+" was due on "+due+".\n\nIf you have already paid, please ignore this message. Otherwise, I would appreciate payment at your earliest convenience. Happy to resend the invoice if helpful."+sign;
+    wa="Hi "+first+", hope you're well. Gentle reminder: invoice "+d.number+" for "+amount+" was due on "+due+". If already paid, please ignore. Thank you!";
+  }else if(remDay===7){
+    email="Subject: Following up — invoice "+d.number+" ("+amount+")\n\nHi "+first+",\n\nFollowing up on invoice "+d.number+" for "+amount+", due on "+due+". It is now a week overdue, so I wanted to check everything is in order.\n\nPlease let me know when payment is on its way, or if you need anything from me to release it."+sign;
+    wa="Hi "+first+", following up on invoice "+d.number+" ("+amount+"), due "+due+". It's a week overdue — could you let me know when payment is on its way? Thank you.";
+  }else if(remDay===14){
+    email="Subject: Payment overdue — invoice "+d.number+" ("+amount+")\n\nHi "+first+",\n\nInvoice "+d.number+" for "+amount+" is now two weeks overdue (due "+due+"). Please arrange payment this week.\n\nIf there is a problem with the invoice, tell me today so we can resolve it. Otherwise I will need to pause further work until the balance is cleared."+sign;
+    wa="Hi "+first+", invoice "+d.number+" ("+amount+") is now two weeks overdue. Please arrange payment this week, or let me know today if there's an issue. Thank you.";
+  }else{
+    email="Subject: Final notice — invoice "+d.number+" ("+amount+")\n\nHi "+first+",\n\nThis is a final notice for invoice "+d.number+" for "+amount+", due on "+due+" and now 30 days overdue.\n\nPlease pay in full within 7 days. If I do not hear from you, I will have to consider next steps to recover the amount, which I would rather avoid.\n\nIf you have already paid, please send the payment reference so I can close this."+sign;
+    wa="Hi "+first+", final notice: invoice "+d.number+" ("+amount+") is 30 days overdue. Please pay in full within 7 days, or reply today so we can resolve it.";
+  }
+  return remChannel==="email"?email:wa;
+}
+function updateReminder(){
+  var text=buildReminder();
+  $("reminderText").value=text;
+  $("waLink").href="https://wa.me/?text="+encodeURIComponent(buildReminderWa());
+}
+function buildReminderWa(){var keep=remChannel;remChannel="whatsapp";var t=buildReminder();remChannel=keep;return t}
+document.querySelectorAll(".day-tab").forEach(function(b){
+  b.addEventListener("click",function(){
+    remDay=+b.getAttribute("data-day");
+    document.querySelectorAll(".day-tab").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});
+    updateReminder();
+  });
+});
+document.querySelectorAll("[data-channel]").forEach(function(b){
+  b.addEventListener("click",function(){
+    remChannel=b.getAttribute("data-channel");
+    document.querySelectorAll("[data-channel]").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});
+    updateReminder();
+  });
+});
+$("remInvoice").addEventListener("change",updateReminder);
+$("copyReminder").addEventListener("click",function(){copyText($("reminderText").value,"Reminder copied — paste it into "+(remChannel==="email"?"your email":"WhatsApp")+".")});
+
+/* ---------- Calculators ---------- */
+document.querySelectorAll("[data-calc]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("[data-calc]").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});
+    ["late","rate","tax"].forEach(function(k){$("calc-"+k).hidden=k!==b.getAttribute("data-calc")});
+  });
+});
+function calcLate(){
+  var amt=Math.max(num("lfAmount"),0),cur=$("lfCurrency").value;
+  var due=parseDate($("lfDue").value),pay=parseDate($("lfPay").value);
+  var days=due&&pay?Math.max(0,dayDiff(due,pay)-Math.max(0,num("lfGrace"))):0;
+  var fee=amt*(clamp(num("lfRate"),0,100)/100)/30*days;
+  $("lfDays").textContent=days+(days===1?" day":" days");
+  $("lfFee").textContent=fmt(cur,fee);
+  $("lfOrig").textContent=fmt(cur,amt);
+  $("lfTotal").textContent=fmt(cur,amt+fee);
+  return{amt:amt,cur:cur,days:days,fee:fee};
+}
+$("lfCopy").addEventListener("click",function(){
+  var r=calcLate();
+  copyText("Late fee note: the invoice of "+fmt(r.cur,r.amt)+" is "+r.days+" days overdue. At "+num("lfRate")+"% per month, the late fee is "+fmt(r.cur,r.fee)+", making the total due "+fmt(r.cur,r.amt+r.fee)+".","Late-fee note copied.");
+});
+function calcRate(){
+  var cur=$("rtCurrency").value;
+  var keep=Math.max(num("rtIncome"),0)+Math.max(num("rtExpenses"),0);
+  var taxBuf=Math.min(num("rtTax"),90)/100;
+  var target=taxBuf<1?keep/(1-taxBuf):keep;
+  var hours=Math.max(num("rtHours"),1)*clamp(num("rtWeeks")||4.33,0.5,52);
+  var hourly=target/hours;
+  $("rtHourly").textContent=fmt(cur,hourly)+" / hr";
+  $("rtDay").textContent=fmt(cur,hourly*8);
+  $("rtQuote").textContent=fmt(cur,hourly*Math.max(num("rtProject"),0));
+  $("rtTarget").textContent=fmt(cur,target);
+}
+function calcTax(){
+  var cur=$("txCurrency").value;
+  var base=Math.max(Math.max(num("txIncome"),0)-Math.max(num("txExpenses"),0),0);
+  var aside=base*clamp(num("txRate"),0,100)/100;
+  $("txAside").textContent=fmt(cur,aside);
+  $("txBase").textContent=fmt(cur,base);
+  $("txKeep").textContent=fmt(cur,Math.max(base-aside,0));
+}
+
+
+/* ---------- Email gate ---------- */
+var GATE_KEY="getpaidfast_gate_email";
+function unlockGate(){
+  var g=$("emailGate"); if(g)g.hidden=true;
+  document.body.classList.remove("gated");
+}
+try{
+  if(location.search.indexOf("gate=1")>-1)document.body.classList.add("gated");
+  else if(localStorage.getItem(GATE_KEY))unlockGate();
+  else document.body.classList.add("gated");
+}catch(e){document.body.classList.add("gated")}
+$("gateContinue").addEventListener("click",unlockGate);
+$("gateForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("gateName").value.trim(),email=$("gateEmail").value.trim(),msg=$("gateMsg"),btn=$("gateBtn");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    msg.textContent="Please enter a valid email address.";msg.className="form-msg err";$("gateEmail").focus();return;
+  }
+  try{localStorage.setItem(GATE_KEY,email);localStorage.setItem("getpaidfast_gate_name",name)}catch(err){}
+  btn.disabled=true;btn.textContent="Opening…";msg.textContent="";msg.className="form-msg";
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},10000):null;
+  fetch("https://n8n.umirai.ai/webhook/roomrewrite-tool-lead",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:name,email:email,tool:"getpaidfast-gate",summary:"Email gate signup",source:"getpaidfast-free-sample"}),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(res){
+    if(timer)clearTimeout(timer);
+    if(!res.ok)throw new Error("bad status");
+    unlockGate();
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    msg.textContent="Could not send just now, but your email is saved on this device. You can continue to the tool.";
+    msg.className="form-msg err";
+    $("gateContinue").hidden=false;
+    btn.disabled=false;btn.textContent="Try again";
+  });
+});
+
+/* ---------- Lead form ---------- */
+$("leadForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("leadName").value.trim(),email=$("leadEmail").value.trim(),msg=$("leadMsg"),btn=$("leadBtn");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    msg.textContent="Please enter a valid email address.";msg.className="form-msg err";$("leadEmail").focus();return;
+  }
+  btn.disabled=true;btn.textContent="Sending…";msg.textContent="";msg.className="form-msg";
+  var ctrl2=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer2=ctrl2?setTimeout(function(){ctrl2.abort()},10000):null;
+  fetch("https://n8n.umirai.ai/webhook/roomrewrite-tool-lead",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:name,email:email,tool:"getpaidfast",source:"getpaidfast-free-sample",interest:"pro-updates",summary:"GetPaidFast Pro updates signup from free sample"}),
+    signal:ctrl2?ctrl2.signal:undefined
+  }).then(function(res){
+    if(timer2)clearTimeout(timer2);
+    if(!res.ok)throw new Error("bad status");
+    msg.textContent="You're on the list. We'll email you when Pro opens.";
+    msg.className="form-msg ok";
+    $("leadForm").reset();
+  }).catch(function(){
+    if(timer2)clearTimeout(timer2);
+    msg.textContent="Could not send just now — please check your connection and try again.";
+    msg.className="form-msg err";
+  }).then(function(){btn.disabled=false;btn.textContent="Notify me"});
+});
+
+/* ---------- Init ---------- */
+$("issueDate").value=iso(today);
+var dueInit=new Date(today);dueInit.setDate(dueInit.getDate()+14);
+$("dueDate").value=iso(dueInit);
+$("invNumber").value="INV-"+iso(today).replace(/-/g,"")+"-001";
+$("checkIn").value=iso(today);
+var coInit=new Date(today);coInit.setDate(coInit.getDate()+2);
+$("checkOut").value=iso(coInit);
+$("ratePerNight").value=300;
+addItem("Design work",1,500);
+var lfDueInit=new Date(today);lfDueInit.setDate(lfDueInit.getDate()-14);
+$("lfDue").value=iso(lfDueInit);
+$("lfPay").value=iso(today);
+document.addEventListener("input",function(e){
+  var id=e.target.id||"";
+  if(id.indexOf("lf")===0)calcLate();
+  else if(id.indexOf("rt")===0)calcRate();
+  else if(id.indexOf("tx")===0)calcTax();
+  else if(id!=="reminderText"&&id!=="leadName"&&id!=="leadEmail"&&id!=="gateName"&&id!=="gateEmail"){
+    if(["bizName","bizEmail","bizPhone","bizAddress"].indexOf(id)>=0)saveBranding();
+    recalc();
+  }
+});
+document.addEventListener("change",function(e){
+  var id=e.target.id||"";
+  if(id==="lfCurrency")calcLate();
+  else if(id==="rtCurrency")calcRate();
+  else if(id==="txCurrency")calcTax();
+  else if(id==="currency"||id==="partnerStatus")recalc();
+});
+loadBranding();recalc();calcLate();calcRate();calcTax();renderTracker();
+})();
+</script>
+<script>
+(function(){
+  var deferred=null,btn=document.getElementById("installBtn"),help=document.getElementById("installHelp");
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+  if(standalone&&btn){btn.textContent="✓ App installed";if(help)help.textContent="App pehle se installed hai — home screen ke GetPaidFast icon se kholo."}
+  else if(inFrame&&help){help.textContent="Ye preview hai, iske andar install nahi hoga. GitHub live link Chrome me kholo, phir Install dabao — home screen par icon ban jayega. iPhone: Safari me Share → Add to Home Screen."}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(help)help.textContent="Install button dabao — GetPaidFast ka icon phone ki home screen par ban jayega, Play Store ki zaroorat nahi."});
+  window.addEventListener("appinstalled",function(){deferred=null;if(btn)btn.textContent="✓ App installed";if(help)help.textContent="Ho gaya! Ab home screen ke GetPaidFast icon se kholo."});
+  if(btn)btn.addEventListener("click",function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null});return}
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(help)help.textContent=ios?"iPhone: Safari me neeche Share button dabao → 'Add to Home Screen' chuno → Add. Icon home screen par ban jayega.":"Android: Chrome menu (⋮) dabao → 'Install app' ya 'Add to Home screen' chuno. Agar option na dikhe to page ko GitHub/live link se kholo, preview me install nahi hota.";
+    if(help)help.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
