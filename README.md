@@ -20,6 +20,7 @@ A free, single-file toolkit for freelancers, small agencies and small hotels to 
 - Discount %, tax %, issue date, due date, auto-generated invoice number
 - Live preview with subtotal, discount, tax and total due
 - **Download PDF** directly; browser Print also works (only the clean invoice sheet prints)
+- **Send to customer**: Send on WhatsApp (mobile share sheet with PDF attached where supported; otherwise PDF downloads and WhatsApp opens with the message ready), Send by Email (mail app opens with subject/message ready — attach the downloaded PDF), Copy message
 
 ### 2. Invoice generator — Hotel mode
 - Hotel/property name, guest name, room number, currency (SAR default; USD / GBP / AUD / INR also available)
@@ -59,7 +60,7 @@ For the common small-hotel case: your hotel is full, so a partner hotel takes yo
 | Plan | Price | Highlights |
 |---|---|---|
 | Free | $0 | Invoice generator (freelancer + hotel + Partner Ledger), all calculators, 5 tracked invoices, reminder templates |
-| Pro | $9/month | Unlimited invoices, automatic day 3/7/14/30 email reminders, client risk list |
+| Pro (Founder Launch Offer by AI 10X Business) | $5/month for early members (regular $9/month) | Unlimited invoices, automatic day 3/7/14/30 email reminders, client risk list |
 | Agency | $19/month | Pro + 5 team/client groups, partial-payment tracking, priority support |
 | Lifetime | $49 one-time | Pro forever, one payment |
 
@@ -81,7 +82,7 @@ Pro/Agency/Lifetime are presented as a waitlist on this free sample — no payme
 
 1. Open `index.html`.
 2. Choose **Freelancer** or **Hotel** mode (Hotel me **Guest bill** ya **Partner Ledger**) and fill in the form — totals update live.
-3. Click **Download PDF**, then send it to your client/guest.
+3. Click **Download PDF**, or use **Send to customer** — WhatsApp / Email / Copy message — to send it to your client/guest.
 4. Click **Save to tracker** to watch the invoice status.
 5. If payment is late, copy the day 3/7/14/30 reminder as an email or WhatsApp message.
 
