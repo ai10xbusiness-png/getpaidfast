@@ -1,6 +1,6 @@
 # GetPaidFast — Free Sample
 
-A free, single-file toolkit for freelancers, small agencies and small hotels to invoice clients/guests, calculate what late payment costs, and chase payment politely but firmly.
+Clients paying late and invoices stuck in chats? This free, single-file toolkit for freelancers, small agencies and small hotels to invoice clients/guests, calculate what late payment costs, and chase payment politely but firmly.
 
 **By AI 10X Business.** No backend, no account, no build step — open `index.html` in any modern browser (or serve it as a static page) and it works. Tracked invoices are stored only in the visitor's own browser (`localStorage`).
 
@@ -102,3 +102,7 @@ Pro/Agency/Lifetime are presented as a waitlist on this free sample — no payme
 ## Licence
 
 Proprietary — © 2026 AI 10X Business. See `LICENSE`. The free sample may be used as-is by end users to create their own invoices; redistribution or resale of the tool itself is not permitted without written permission.
+
+Get the full products: Gumroad https://ansariverse6.gumroad.com | Payhip https://payhip.com/AI10XBUSINESS | Ballwool https://ballwool.com/shops/ROOMREWRITE
+
+Support: ai10xbusiness@gmail.com
