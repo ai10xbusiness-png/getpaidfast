@@ -225,8 +225,10 @@ input[type=file]{width:100%;min-height:46px;padding:10px 12px;border:1px solid v
 .lead h2{font-size:clamp(1.4rem,4vw,1.9rem)}
 .lead p{color:#c9dde6;margin-top:8px;max-width:56ch}
 .lead-form{display:grid;gap:12px;margin-top:20px}
+.lead-form input{background:#0b1e3a;border:1px solid rgba(255,255,255,.35);color:#fff;caret-color:#22d3ee;border-radius:12px;padding:14px 16px;min-height:52px}
+.lead-form input::placeholder{color:rgba(255,255,255,.65)}
 @media(min-width:760px){.lead-form{grid-template-columns:1fr 1.2fr auto}}
-.lead input,.lead select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
+.lead input,.lead select{background:#0b1e3a;border-color:rgba(255,255,255,.3);color:#fff;caret-color:#22d3ee}
 .lead input::placeholder{color:#9db8c4}
 .lead select option{color:#14242f}
 .lead .btn-primary{background:#ffc46b;color:#3a2703}
