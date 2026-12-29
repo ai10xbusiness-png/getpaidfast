@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 .gate-card h2{font-size:clamp(1.5rem,5vw,2rem);margin:8px 0}
 .gate-card p{color:#c9dde6}
 .gate-form{display:grid;gap:12px;margin-top:20px}
-.gate-form input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff;min-height:52px}
+.gate-form input{background:#0b1e3a;border-color:rgba(255,255,255,.35);color:#fff;caret-color:#22d3ee;min-height:52px}
 .gate-form input::placeholder{color:#9db8c4}
 .gate-form .btn-primary{background:#ffc46b;color:#3a2703;min-height:52px}
 .gate .privacy{font-size:.88rem;margin-top:14px}
@@ -427,7 +427,7 @@ try{
       <a class="btn btn-ghost" href="#pricing">Claim the $5 Founder Launch Offer</a>
       <button type="button" class="btn btn-ghost" id="installBtn">📲 Install app / Add to home screen</button>
     </div>
-    <p class="sub" id="installHelp" style="font-size:.95rem">Install live link par hoga — GitHub par live hone ke baad link Chrome me kholo, Install dabao, home screen par icon ban jayega. Is preview ke andar install nahi hota. iPhone: Safari me Share → Add to Home Screen.</p>
+    <p class="sub" id="installHelp" style="font-size:.95rem">Chrome me ye page kholo, Install dabao, home screen par icon ban jayega. iPhone: Safari me Share → Add to Home Screen.</p>
     <div class="hero-points">
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7fe0c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PDF download</span>
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7fe0c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>USD · GBP · AUD · INR · SAR</span>
@@ -1668,7 +1668,7 @@ $("gateForm").addEventListener("submit",function(e){
   btn.disabled=true;btn.textContent="Opening…";msg.textContent="";msg.className="form-msg";
   var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},10000):null;
-  fetch("https://n8n.umirai.ai/webhook/roomrewrite-tool-lead",{
+  fetch("https://n8n.umirai.ai/webhook/ai10x-tools-lead",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({name:name,email:email,tool:"getpaidfast-gate",summary:"Email gate signup",source:"getpaidfast-free-sample"}),
@@ -1696,7 +1696,7 @@ $("leadForm").addEventListener("submit",function(e){
   btn.disabled=true;btn.textContent="Sending…";msg.textContent="";msg.className="form-msg";
   var ctrl2=(typeof AbortController!=="undefined")?new AbortController():null;
   var timer2=ctrl2?setTimeout(function(){ctrl2.abort()},10000):null;
-  fetch("https://n8n.umirai.ai/webhook/roomrewrite-tool-lead",{
+  fetch("https://n8n.umirai.ai/webhook/ai10x-tools-lead",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({name:name,email:email,tool:"getpaidfast",source:"getpaidfast-free-sample",interest:"pro-updates",summary:"GetPaidFast $5 Founder Launch Offer signup from free sample"}),
